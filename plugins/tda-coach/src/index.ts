@@ -5,6 +5,7 @@
  * PIPE append / 迁移执行器），编译期就没有任何治理写方法与 injection 写面；
  * `coach-service-no-lifecycle-face` 在加载期复核。
  */
+import type { TdaPlugin } from '@tda/kernel';
 import {
   createAuditIndex,
   createDualWriteReconciler,
@@ -75,15 +76,12 @@ export interface TdaCoachHandle {
   dispose(): Promise<void>;
 }
 
-export interface TdaCoachPlugin {
-  readonly name: string;
-  apply(ctx: {
+export type TdaCoachPlugin = TdaPlugin<{
     readonly storage: TdaStorageBackend;
     readonly invariants: TdaInvariantRegistry;
     readonly session: TdaSessionSink;
     readonly deps: Omit<CoachDeps, 'domain' | 'session'>;
-  }): Promise<TdaCoachHandle>;
-}
+  }, TdaCoachHandle>;
 
 export const tdaCoachPlugin: TdaCoachPlugin = {
   name: 'tda-coach',

@@ -9,6 +9,7 @@
  * `registerRecallInvariants`——否则一个从未被召回的运行会带着空参数表过不了自己的门。
  * dispose 序：关域（无订阅手柄——recall 是纯被动拉取，不订阅任何事件）。
  */
+import type { TdaPlugin } from '@tda/kernel';
 import {
   createAuditIndex,
   createDualWriteReconciler,
@@ -111,10 +112,7 @@ export interface TdaRecallHandle {
   dispose(): Promise<void>;
 }
 
-export interface TdaRecallPlugin {
-  readonly name: string;
-  apply(ctx: TdaPluginContext): Promise<TdaRecallHandle>;
-}
+export type TdaRecallPlugin = TdaPlugin<TdaPluginContext, TdaRecallHandle>;
 
 export const tdaRecallPlugin: TdaRecallPlugin = {
   name: 'tda-recall',

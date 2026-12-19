@@ -7,6 +7,7 @@
  * 无订阅手柄：预测器不订阅任何事件（它的输入是**日志冷读**，由宿主周期驱动
  * `extract`），因此 dispose 只需关域。
  */
+import type { TdaPlugin } from '@tda/kernel';
 import {
   createAuditIndex,
   createDualWriteReconciler,
@@ -111,10 +112,7 @@ export interface TdaPredictorHandle {
   dispose(): Promise<void>;
 }
 
-export interface TdaPredictorPlugin {
-  readonly name: string;
-  apply(ctx: TdaPluginContext): Promise<TdaPredictorHandle>;
-}
+export type TdaPredictorPlugin = TdaPlugin<TdaPluginContext, TdaPredictorHandle>;
 
 export const tdaPredictorPlugin: TdaPredictorPlugin = {
   name: 'tda-predictor',

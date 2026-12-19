@@ -18,6 +18,7 @@ export * from './dualWrite.ts';
 export * from './auditIndex.ts';
 export * from './bus.ts';
 export * from './sessionHost.ts';
+export * from './plugin.ts';
 export * from './sessionHostDsh.ts';
 export * from './cas.ts';
 export * from './invariants.ts';

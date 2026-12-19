@@ -1,6 +1,7 @@
 /**
  * tda-workflow 插件出口（T2.5）。
  */
+import type { TdaPlugin } from '@tda/kernel';
 import {
   createAuditIndex,
   createDualWriteReconciler,
@@ -68,15 +69,12 @@ export interface TdaWorkflowHandle {
   dispose(): Promise<void>;
 }
 
-export interface TdaWorkflowPlugin {
-  readonly name: string;
-  apply(ctx: {
+export type TdaWorkflowPlugin = TdaPlugin<{
     readonly storage: TdaStorageBackend;
     readonly invariants: TdaInvariantRegistry;
     readonly session: TdaSessionSink;
     readonly deps: Omit<WorkflowDeps, 'domain' | 'session'>;
-  }): Promise<TdaWorkflowHandle>;
-}
+  }, TdaWorkflowHandle>;
 
 export const tdaWorkflowPlugin: TdaWorkflowPlugin = {
   name: 'tda-workflow',

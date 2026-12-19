@@ -12,6 +12,7 @@
  *  - 快速路径：bus 订阅 `taskPool/change` → `reconcile()`（任务侧增量触发）；
  *  - 不产事件（J10）：派生写走 `dualWriteDerived`，replayCheck sources 不含本插件。
  */
+import type { TdaPlugin } from '@tda/kernel';
 import {
   createAuditIndex,
   createDualWriteReconciler,
@@ -100,10 +101,7 @@ export interface TdaGraphHandle {
   dispose(): Promise<void>;
 }
 
-export interface TdaGraphPlugin {
-  readonly name: string;
-  apply(ctx: TdaPluginContext): Promise<TdaGraphHandle>;
-}
+export type TdaGraphPlugin = TdaPlugin<TdaPluginContext, TdaGraphHandle>;
 
 export const tdaGraphPlugin: TdaGraphPlugin = {
   name: 'tda-graph',

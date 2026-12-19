@@ -11,6 +11,7 @@
  *  - 审批桥：宿主在 supervision.approve 后调 `planner.applyPlan/activate`（凭 ResumeTicket）；
  *  - trajectory sources 扩 `planner/change` 族（replayCheck 对账）。
  */
+import type { TdaPlugin } from '@tda/kernel';
 import {
   createAuditIndex,
   createDualWriteReconciler,
@@ -121,10 +122,7 @@ export interface TdaPlannerHandle {
   dispose(): Promise<void>;
 }
 
-export interface TdaPlannerPlugin {
-  readonly name: string;
-  apply(ctx: TdaPluginContext): Promise<TdaPlannerHandle>;
-}
+export type TdaPlannerPlugin = TdaPlugin<TdaPluginContext, TdaPlannerHandle>;
 
 export const tdaPlannerPlugin: TdaPlannerPlugin = {
   name: 'tda-planner',

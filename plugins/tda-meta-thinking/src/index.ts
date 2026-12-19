@@ -5,6 +5,7 @@
  * 缺任何一个即 fail-loud（元思维没有"无治理降级"形态，那等于再造一条治理管道）。
  * 启动序：`await service.initialize()`（校验治理 seam 就位）先于不变量注册。
  */
+import type { TdaPlugin } from '@tda/kernel';
 import {
   createAuditIndex,
   createDualWriteReconciler,
@@ -85,10 +86,7 @@ export interface TdaMetaThinkingHandle {
   dispose(): Promise<void>;
 }
 
-export interface TdaMetaThinkingPlugin {
-  readonly name: string;
-  apply(ctx: TdaPluginContext): Promise<TdaMetaThinkingHandle>;
-}
+export type TdaMetaThinkingPlugin = TdaPlugin<TdaPluginContext, TdaMetaThinkingHandle>;
 
 export const tdaMetaThinkingPlugin: TdaMetaThinkingPlugin = {
   name: 'tda-meta-thinking',

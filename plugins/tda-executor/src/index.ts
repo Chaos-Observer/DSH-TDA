@@ -12,6 +12,7 @@
  *  - ResumeTicket 桥：宿主在 supervision.approve 后调 `executor.resumeAttempt`；
  *  - trajectory sources 扩 `executor/change` 族（replayCheck 对账）。
  */
+import type { TdaPlugin } from '@tda/kernel';
 import {
   createAuditIndex,
   createDualWriteReconciler,
@@ -112,10 +113,7 @@ export interface TdaExecutorHandle {
   dispose(): Promise<void>;
 }
 
-export interface TdaExecutorPlugin {
-  readonly name: string;
-  apply(ctx: TdaPluginContext): Promise<TdaExecutorHandle>;
-}
+export type TdaExecutorPlugin = TdaPlugin<TdaPluginContext, TdaExecutorHandle>;
 
 export const tdaExecutorPlugin: TdaExecutorPlugin = {
   name: 'tda-executor',

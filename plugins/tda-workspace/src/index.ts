@@ -8,6 +8,7 @@
  * T0.6 出口面：ctx.workspace（服务）+ domain + 时点扫描订阅手柄。
  * dispose 序固定：**退订 → drain → 关域**（在途扫描是已提交事实的回声）。
  */
+import type { TdaPlugin } from '@tda/kernel';
 import {
   createAuditIndex,
   createDualWriteReconciler,
@@ -142,10 +143,7 @@ export interface TdaWorkspaceHandle {
   dispose(): Promise<void>;
 }
 
-export interface TdaWorkspacePlugin {
-  readonly name: string;
-  apply(ctx: TdaPluginContext): Promise<TdaWorkspaceHandle>;
-}
+export type TdaWorkspacePlugin = TdaPlugin<TdaPluginContext, TdaWorkspaceHandle>;
 
 export const tdaWorkspacePlugin: TdaWorkspacePlugin = {
   name: 'tda-workspace',

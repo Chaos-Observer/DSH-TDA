@@ -1,6 +1,7 @@
 /**
  * tda-plugin-scout 插件出口（T2.6）。
  */
+import type { TdaPlugin } from '@tda/kernel';
 import {
   createAuditIndex,
   createDualWriteReconciler,
@@ -63,15 +64,12 @@ export interface TdaScoutHandle {
   dispose(): Promise<void>;
 }
 
-export interface TdaScoutPlugin {
-  readonly name: string;
-  apply(ctx: {
+export type TdaScoutPlugin = TdaPlugin<{
     readonly storage: TdaStorageBackend;
     readonly invariants: TdaInvariantRegistry;
     readonly session: TdaSessionSink;
     readonly deps: Omit<ScoutDeps, 'domain' | 'session'>;
-  }): Promise<TdaScoutHandle>;
-}
+  }, TdaScoutHandle>;
 
 export const tdaPluginScoutPlugin: TdaScoutPlugin = {
   name: 'tda-plugin-scout',

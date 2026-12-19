@@ -10,6 +10,7 @@
  *
  * dispose 序（承 IT2/IT3）：**退订 → drain（等在途索引写）→ 关域**。
  */
+import type { TdaPlugin } from '@tda/kernel';
 import {
   openTdaDomain,
   registerTdaInvariants,
@@ -83,10 +84,7 @@ export interface TdaTrajectoryHandle {
   dispose(): Promise<void>;
 }
 
-export interface TdaTrajectoryPlugin {
-  readonly name: string;
-  apply(ctx: TdaPluginContext): Promise<TdaTrajectoryHandle>;
-}
+export type TdaTrajectoryPlugin = TdaPlugin<TdaPluginContext, TdaTrajectoryHandle>;
 
 export const tdaTrajectoryPlugin: TdaTrajectoryPlugin = {
   name: 'tda-trajectory',

@@ -9,6 +9,7 @@
  * `evaluate(goalId, 'objective-edit')`。本插件不直接订阅总线（保持"检测器只读"的
  * 单向性，订阅逻辑归宿主）。
  */
+import type { TdaPlugin } from '@tda/kernel';
 import {
   createAuditIndex,
   createDualWriteReconciler,
@@ -102,10 +103,7 @@ export interface TdaDriftHandle {
   dispose(): Promise<void>;
 }
 
-export interface TdaDriftPlugin {
-  readonly name: string;
-  apply(ctx: TdaPluginContext): Promise<TdaDriftHandle>;
-}
+export type TdaDriftPlugin = TdaPlugin<TdaPluginContext, TdaDriftHandle>;
 
 export const tdaDriftPlugin: TdaDriftPlugin = {
   name: 'tda-drift',

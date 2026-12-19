@@ -9,6 +9,7 @@
  * T0.1 出口面：ctx.goalTree（服务）+ domain（IT1 出口对账：后续插件经
  * TdaDomain 只读引用 goal 树；constraint_snapshots 是 T0.4 pinned 区数据源）。
  */
+import type { TdaPlugin } from '@tda/kernel';
 import {
   createAuditIndex,
   createDualWriteReconciler,
@@ -96,10 +97,7 @@ export interface TdaGoalStateHandle {
   dispose(): Promise<void>;
 }
 
-export interface TdaGoalStatePlugin {
-  readonly name: string;
-  apply(ctx: TdaPluginContext): Promise<TdaGoalStateHandle>;
-}
+export type TdaGoalStatePlugin = TdaPlugin<TdaPluginContext, TdaGoalStateHandle>;
 
 export const tdaGoalStatePlugin: TdaGoalStatePlugin = {
   name: 'tda-goal-state',

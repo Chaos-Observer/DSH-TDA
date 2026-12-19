@@ -8,6 +8,7 @@
  *
  * T0.4 出口面：ctx.context（服务）+ domain（钉扎定义）+ 默认 C6 四类钉扎种子。
  */
+import type { TdaPlugin } from '@tda/kernel';
 import {
   createAuditIndex,
   createDualWriteReconciler,
@@ -136,10 +137,7 @@ export interface TdaContextHandle {
   dispose(): Promise<void>;
 }
 
-export interface TdaContextPlugin {
-  readonly name: string;
-  apply(ctx: TdaPluginContext): Promise<TdaContextHandle>;
-}
+export type TdaContextPlugin = TdaPlugin<TdaPluginContext, TdaContextHandle>;
 
 export const tdaContextPlugin: TdaContextPlugin = {
   name: 'tda-context',

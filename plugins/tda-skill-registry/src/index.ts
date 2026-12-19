@@ -1,6 +1,7 @@
 /**
  * tda-skill-registry 插件出口（T2.2）。
  */
+import type { TdaPlugin } from '@tda/kernel';
 import {
   createAuditIndex,
   createDualWriteReconciler,
@@ -61,15 +62,12 @@ export interface TdaSkillHandle {
   dispose(): Promise<void>;
 }
 
-export interface TdaSkillPlugin {
-  readonly name: string;
-  apply(ctx: {
+export type TdaSkillPlugin = TdaPlugin<{
     readonly storage: TdaStorageBackend;
     readonly invariants: TdaInvariantRegistry;
     readonly session: TdaSessionSink;
     readonly deps: Omit<SkillDeps, 'domain' | 'session'>;
-  }): Promise<TdaSkillHandle>;
-}
+  }, TdaSkillHandle>;
 
 export const tdaSkillRegistryPlugin: TdaSkillPlugin = {
   name: 'tda-skill-registry',

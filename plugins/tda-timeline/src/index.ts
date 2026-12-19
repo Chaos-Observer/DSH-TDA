@@ -9,6 +9,7 @@
  * T0.3 出口面：ctx.timeline（服务）+ domain（IT1 出口对账：后续插件经
  * TdaDomain 只读引用时间线；T0.4 上下文换页的底层基底）。
  */
+import type { TdaPlugin } from '@tda/kernel';
 import {
   createAuditIndex,
   createDualWriteReconciler,
@@ -70,10 +71,7 @@ export interface TdaTimelineHandle {
   dispose(): Promise<void>;
 }
 
-export interface TdaTimelinePlugin {
-  readonly name: string;
-  apply(ctx: TdaPluginContext): Promise<TdaTimelineHandle>;
-}
+export type TdaTimelinePlugin = TdaPlugin<TdaPluginContext, TdaTimelineHandle>;
 
 export const tdaTimelinePlugin: TdaTimelinePlugin = {
   name: 'tda-timeline',

@@ -6,6 +6,7 @@
  * IT1 接 DSH 时仅此文件把 TdaPluginContext 换成真实 Cordis ctx，
  * domain/service/loadChecks 零改动（决策点③可逆性）。
  */
+import type { TdaPlugin } from '@tda/kernel';
 import {
   createAuditIndex,
   createDualWriteReconciler,
@@ -38,10 +39,7 @@ export interface TdaSmokeHandle {
   dispose(): Promise<void>;
 }
 
-export interface TdaSmokePlugin {
-  readonly name: string;
-  apply(ctx: TdaPluginContext): Promise<TdaSmokeHandle>;
-}
+export type TdaSmokePlugin = TdaPlugin<TdaPluginContext, TdaSmokeHandle>;
 
 export const tdaSmokePlugin: TdaSmokePlugin = {
   name: 'tda-smoke',

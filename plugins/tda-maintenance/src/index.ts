@@ -1,6 +1,7 @@
 /**
  * tda-maintenance 插件出口（T2.3）。
  */
+import type { TdaPlugin } from '@tda/kernel';
 import {
   createAuditIndex,
   createDualWriteReconciler,
@@ -62,15 +63,12 @@ export interface TdaMaintenanceHandle {
   dispose(): Promise<void>;
 }
 
-export interface TdaMaintenancePlugin {
-  readonly name: string;
-  apply(ctx: {
+export type TdaMaintenancePlugin = TdaPlugin<{
     readonly storage: TdaStorageBackend;
     readonly invariants: TdaInvariantRegistry;
     readonly session: TdaSessionSink;
     readonly deps: Omit<MaintenanceDeps, 'domain' | 'session'>;
-  }): Promise<TdaMaintenanceHandle>;
-}
+  }, TdaMaintenanceHandle>;
 
 export const tdaMaintenancePlugin: TdaMaintenancePlugin = {
   name: 'tda-maintenance',

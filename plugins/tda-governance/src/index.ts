@@ -11,6 +11,7 @@
  * 不变量注册——否则从未扫过的运行会带着空 scan_state 过不了自己的门。
  * dispose 序：关域（无订阅手柄——治理由宿主周期驱动，不订阅事件）。
  */
+import type { TdaPlugin } from '@tda/kernel';
 import {
   createAuditIndex,
   createDualWriteReconciler,
@@ -129,10 +130,7 @@ export interface TdaGovernanceHandle {
   dispose(): Promise<void>;
 }
 
-export interface TdaGovernancePlugin {
-  readonly name: string;
-  apply(ctx: TdaPluginContext): Promise<TdaGovernanceHandle>;
-}
+export type TdaGovernancePlugin = TdaPlugin<TdaPluginContext, TdaGovernanceHandle>;
 
 export const tdaGovernancePlugin: TdaGovernancePlugin = {
   name: 'tda-governance',

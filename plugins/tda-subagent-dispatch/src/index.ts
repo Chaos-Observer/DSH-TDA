@@ -9,6 +9,7 @@
  * T0.5 出口面：ctx.subagentDispatch（服务）+ domain + provider seam + 工具集定义。
  * 启动序：开域 → reconcileOrphans（在途单显式终态，C5）→ 注册两级不变量。
  */
+import type { TdaPlugin } from '@tda/kernel';
 import {
   createAuditIndex,
   createDualWriteReconciler,
@@ -193,10 +194,7 @@ export interface TdaDispatchHandle {
   dispose(): Promise<void>;
 }
 
-export interface TdaDispatchPlugin {
-  readonly name: string;
-  apply(ctx: TdaPluginContext): Promise<TdaDispatchHandle>;
-}
+export type TdaDispatchPlugin = TdaPlugin<TdaPluginContext, TdaDispatchHandle>;
 
 export const tdaSubagentDispatchPlugin: TdaDispatchPlugin = {
   name: 'tda-subagent-dispatch',
