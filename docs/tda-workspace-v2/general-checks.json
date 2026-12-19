@@ -1,0 +1,93 @@
+{
+  "build": "872479f9",
+  "totals": {
+    "packages": 30,
+    "types": 30,
+    "tests": 836,
+    "files": 114,
+    "skipped": 0
+  },
+  "failures": [],
+  "tests": {
+    "gengen3": [
+      "PASS runtime plugin catalog and host diagnostics",
+      "PASS keyboard search and navigation",
+      "PASS workspace concurrency settings, pause and resume without dispatch",
+      "PASS multiple deliverables, waiting only on receipt, CSV export",
+      "PASS unattended delivery after leaving collaboration, two isolated calls"
+    ],
+    "dagen3": [
+      "PASS runtime plugin catalog and host diagnostics",
+      "PASS keyboard search and navigation",
+      "PASS workspace concurrency settings, pause and resume without dispatch",
+      "PASS unattended delivery after leaving collaboration, two isolated calls"
+    ],
+    "nagen3": [
+      "PASS runtime plugin catalog and host diagnostics",
+      "PASS keyboard search and navigation",
+      "PASS RC4 discussion tool, duplicate draft, invalid dependency, conversation picker and editable plan",
+      "PASS private opt-in desktop notification and no duplicate alert",
+      "PASS workspace concurrency settings, pause and resume without dispatch",
+      "PASS unattended delivery after leaving collaboration, two isolated calls"
+    ],
+    "native8gen3": [
+      "PASS runtime plugin catalog and host diagnostics",
+      "PASS keyboard search and navigation",
+      "PASS RC4 discussion tool, duplicate draft, invalid dependency, conversation picker and editable plan",
+      "PASS private opt-in desktop notification and no duplicate alert",
+      "PASS workspace concurrency settings, pause and resume without dispatch",
+      "PASS project milestone and date guard",
+      "PASS priority recommendation, filter restoration, accepted run to exact task with evidence",
+      "PASS selected Node suite failed on wrong value, accepted verified copy and preserved source",
+      "PASS interrupted publication recovery through the native task inspector",
+      "PASS discovered Node tests, transitive dependency stamp and refusal before project write",
+      "PASS native batch dependency order, cycles, trusted joint test, confirmation, reload and whole restore",
+      "PASS native batch conflict, external file preserved, manual resolution",
+      "PASS linked project, isolated copy, JSON check, diff, apply and restore",
+      "PASS page reload retained the exact task and unsubmitted acceptance draft",
+      "PASS decision focus, explicit delivery confirmation and closed project removed from recommendations",
+      "PASS session isolation, clarification, change decline, progress and evidence",
+      "PASS workspace file preview, publish, withdrawal and archive",
+      "PASS matching builds, quota, artifact search, evidence, Markdown download and task link",
+      "PASS persisted batch review, changed limit, offline parent, superseded review and single consumption",
+      "PASS project health settings, stale updates, session visibility and no repeated observations",
+      "PASS workspace reminders, session isolation, navigation, acknowledgement, opt-out and actionable transitions",
+      "PASS manual project binding and revocation, hidden history, automatic decline",
+      "PASS multi-goal approval, stale rejection, intact dependencies and old plan invalidation",
+      "PASS separate per-model usage estimates without automatic settlement",
+      "PASS budget-aware suggestions, overrun, billing navigation and export",
+      "PASS resume exact project and task across reload, clear history, no dispatch",
+      "PASS project money shared across plans, retained reservations, reconciliation, overrun, retry lineage",
+      "PASS same-name task isolation, filter retention and shared board/graph/artifact/agent scope",
+      "PASS simultaneous native children, offline parent, concurrency, cancellation and release",
+      "PASS file filtering, archive path, missing file, receipt migration and retention",
+      "PASS frozen delivery with post-delivery question, rebind preference and reload",
+      "PASS handoff contents, notes, revoked access, restart, dependency ordering and risks",
+      "PASS after reload, exhausted plan retained, only selected task resumed in a fresh parent",
+      "PASS four concurrent RC4 children, partial review and replay refused, each stopped separately",
+      "PASS plugin reload, retained run history and no replay",
+      "native spawn PASS built native workspace / RC4 host, local model, switch goals, adoption, evidence, delivery"
+    ],
+    "direct8gen3": [
+      "PASS runtime plugin catalog and host diagnostics",
+      "PASS keyboard search and navigation",
+      "PASS workspace concurrency settings, pause and resume without dispatch",
+      "PASS project milestone and date guard",
+      "PASS priority recommendation, filter restoration, accepted run to exact task with evidence",
+      "PASS page reload retained the exact task and unsubmitted acceptance draft",
+      "PASS directed rework kept original progress without launching another call",
+      "PASS decision focus, explicit delivery confirmation and closed project removed from recommendations",
+      "PASS workspace file preview, publish, withdrawal and archive",
+      "PASS matching builds, quota, artifact search, evidence, Markdown download and task link",
+      "PASS file filtering, archive path, missing file, receipt migration and retention",
+      "PASS plugin reload, retained run history and no replay",
+      "direct stream PASS built native workspace / RC4 host, local model, switch goals, adoption, evidence, delivery"
+    ],
+    "crash12gen3": [
+      "PASS dispatch recovery single",
+      "PASS dispatch recovery pair",
+      "PASS dispatch recovery four",
+      "PASS dispatch recovery damaged"
+    ]
+  }
+}

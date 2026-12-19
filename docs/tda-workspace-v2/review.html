@@ -1,0 +1,121 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TDA · 工作区交互评审稿</title><style>*{box-sizing:border-box}html{color-scheme:light;--ink:#1e2c3c;--mut:#56687b;--edge:#dfe5ed;--accent:#2859c5;--tint:#eaf0ff;--paper:#fff;--bg:#f5f7fa;--rail:#edf1f6;--green:#166755;--mint:#e2f4ef;--warn:#964315;--sand:#fff0e1}body{margin:0;font:14px/1.6 'Segoe UI','Microsoft YaHei UI','PingFang SC',sans-serif;background:var(--bg);color:var(--ink);display:grid;grid-template-columns:214px minmax(0,1fr)}button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;border-radius:9px;border:1px solid var(--edge);background:var(--paper);padding:8px 14px;font-weight:550;line-height:1.5}button+button{margin-left:7px}button:hover{border-color:var(--accent);color:var(--accent)}button:disabled{cursor:default;opacity:.46}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #7198f6;outline-offset:2px}button.main{color:white;background:#295ac9;border-color:#295ac9}button.main:hover{background:#194ab9}.wide{width:100%}button.link,a{background:none;border-color:transparent;color:var(--accent);text-decoration:none}button.link{padding:8px 4px}.ghost{background:none}aside{position:sticky;top:0;height:100vh;background:var(--rail);border-right:1px solid var(--edge);padding:24px 15px;display:flex;flex-direction:column;overflow:auto}.brand{display:flex;align-items:center;gap:11px;font-size:18px;font-weight:700;padding:0 6px}.brand i{font:italic bold 25px Georgia;color:white;background:#2859c5;width:32px;line-height:32px;text-align:center;border-radius:11px}.scope{font-size:12px;letter-spacing:.6px;color:var(--mut);margin:27px 10px 12px;font-weight:650}nav{display:grid;gap:5px;margin-top:15px}nav button,nav button+button{display:flex;align-items:center;gap:12px;text-align:left;border:1px solid transparent;background:none;margin:0;padding:10px 12px;min-width:0}nav button span{font-size:18px;line-height:20px}nav b{margin-left:auto;font-size:12px;background:var(--paper);border-radius:7px;padding:1px 7px}nav em{font-style:normal;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}nav button.active{background:var(--paper);color:var(--accent);box-shadow:0 2px 3px #24334f08}.dot{width:8px;height:8px;flex:none;border-radius:50%;background:#588cf1}.orange{background:#db8239}.green{background:#258e7d}.purple{background:#9270d1}.railfoot{margin-top:auto;padding:24px 10px 0;font-size:12px;color:var(--mut)}header,.title,.row,.tools{display:flex;justify-content:space-between;align-items:center;gap:14px}header{padding:12px 3.4%;background:var(--paper);border-bottom:1px solid var(--edge);color:var(--mut);font-size:13px}main{max-width:1440px;margin:auto;padding:32px 3.4%;outline:none}.title{margin-bottom:25px}h1,h2,h3,p{margin:0}h1{font-size:27px;letter-spacing:-.6px}h2{font-size:17px;margin-bottom:17px}h3{font-size:16px;margin:7px 0 2px}p,small{color:var(--mut)}p{margin-top:5px}small{font-weight:450;font-size:12px}.grid{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(275px,1fr);gap:20px}section{background:var(--paper);border:1px solid var(--edge);box-shadow:0 2px 4px #24334f04;border-radius:15px;margin-bottom:20px;padding:23px 25px;overflow-wrap:anywhere}.row{padding:17px 0;border-top:1px solid var(--edge)}.row:last-child{padding-bottom:3px}.row>div:last-child{flex-shrink:0}.tag{display:inline-block;font-weight:650;font-size:12px;border-radius:6px;padding:3px 9px;background:var(--rail);color:var(--mut)}.blue{color:var(--accent);background:var(--tint)}.warn,.alert{color:var(--warn);background:var(--sand)}.ok{color:var(--green);background:var(--mint)}.alert,.empty{padding:15px;border-radius:10px;margin-bottom:18px}.empty{background:var(--bg);color:var(--mut)}.project,.project+.project{margin:0;padding:16px 0;display:grid;grid-template-columns:minmax(0,1fr) 90px 72px 12px;gap:16px;align-items:center;border:0;width:100%;border-top:1px solid var(--edge);border-radius:0;text-align:left}.project p{font-size:13px;font-weight:400}.project strong{font-size:15px}.project .tag{text-align:center}.meter progress{display:block;width:100%;height:7px;border:none;accent-color:#3473dc;margin:0 0 6px}ol{padding:0;margin:0;list-style:none}li{padding:0 0 20px 19px;border-left:1px solid var(--edge);margin-left:6px;position:relative;font-size:13px}li:last-child{border-color:transparent;padding-bottom:0}li:before{content:'';position:absolute;left:-5px;top:6px;background:var(--accent);height:8px;width:8px;border-radius:50%}.stack{display:grid;gap:9px}.stack button,.node+.node{margin:0}label{display:block;font-weight:600;margin:20px 0}textarea,input,pre{font-weight:400;padding:13px;border-radius:9px;background:var(--bg);border:1px solid var(--edge);width:100%;display:block;margin-top:7px}textarea{resize:vertical;min-height:100px}pre{white-space:pre-wrap;line-height:1.9;overflow-wrap:anywhere}.flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr auto 1fr;gap:12px;align-items:center;margin:30px 0}.flow>div{display:grid;gap:12px}.flow>b{color:var(--mut);font-size:23px}.node{text-align:left;padding:16px}.node strong,.node small{display:block;margin-top:8px}.node.chosen{background:var(--tint);border-color:var(--accent)}.title,.row{flex-wrap:wrap}.title>div:first-child,.row>div:first-child{flex:1 1 215px}header>div{flex-shrink:0}
+@media(max-width:1150px){.grid{grid-template-columns:1fr}.flow{gap:5px}.node{padding:10px}.flow>b{font-size:16px}}
+@media(max-width:860px){body{display:block}aside{height:auto;position:static;display:block;padding:12px}.brand,.railfoot,.scope,aside>.wide,nav:nth-of-type(2){display:none}nav{display:flex;flex-wrap:wrap;margin:0}header{flex-wrap:wrap}main{padding:20px 14px}.title{margin-bottom:16px}section{padding:17px}.flow{display:flex;flex-direction:column;gap:6px}.flow>div{width:100%;grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}.flow>b{transform:rotate(90deg)}h1{font-size:22px}.project,.project+.project{grid-template-columns:minmax(0,1fr) 70px 10px;gap:9px}.meter{display:none}.row>div:last-child{flex-shrink:1}.row button{margin:4px 5px 0 0}}
+@media(prefers-color-scheme:dark){html{color-scheme:dark;--ink:#ecf0f7;--mut:#aebbd0;--paper:#1e2736;--bg:#121a26;--edge:#374457;--rail:#192231;--accent:#9ab9fe;--tint:#253958;--mint:#1a3f3b;--green:#80deba;--warn:#ffbd84;--sand:#452f20}}</style><body><aside id="side"></aside><div><header id="top"></header><main tabindex="-1" id="body"></main></div><script>'use strict'
+const $=id=>document.getElementById(id)
+const safe=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const initial=()=>({page:'home',release:'fail',help:'check',usage:'run',goal:0,detail:3,delay:false,offline:false,events:[],draft:'',criteria:'',saved:false,added:false,localDone:false,verified:[],fix:'保留用户原有设置，补充迁移回归用例。',evidence:-1,notice:''})
+let s=initial()
+const labels=['桌面端发布','帮助中心改版','用量分析']
+const steps=['确认发布范围','构建安装包','准备升级样本','验证安装与升级','整理交付说明']
+const owners=['本人','构建 Agent','测试 Agent','测试 Agent','交付 Agent']
+const criteria=['全新安装后可启动','升级后保留原有设置','说明包含可用的回滚步骤']
+const proof=['运行 04-2 · 新环境安装完成，启动自检通过。','运行 04-2 · 升级前后均保留「深色」主题及 125% 缩放。','运行 05-1 · 已验证备份、还原设置、回退至旧版三个步骤。']
+const is=(...values)=>values.includes(s.release)
+const button=(id,label,kind='',blocked=false)=>'<button data-a="'+id+'" class="'+kind+'" '+(blocked?'disabled':'')+'>'+label+'</button>'
+const tag=(v,color='')=>'<span class="tag '+color+'">'+v+'</span>'
+const row=(a,b)=>'<div class="row"><div>'+a+'</div><div>'+b+'</div></div>'
+const title=(h,sub,ops='')=>'<div class="title"><div><h1>'+h+'</h1><p>'+sub+'</p></div><div class="tools">'+ops+'</div></div>'
+const card=(h,body)=>'<section><h2>'+h+'</h2>'+body+'</section>'
+const empty=v=>'<div class="empty">'+v+'</div>'
+const name=i=>i===3?s.draft:labels[i]
+const status=()=>({fail:'等待决定',retry:'正在复验',take:'本人接管',review:'等待验收',done:'已归档'})[s.release]
+const color=()=>is('fail','take')?'warn':is('done')?'ok':'blue'
+const summary=()=>({fail:'升级后设置丢失，交付说明暂停。',retry:'构建 02-2 已完成，测试 Agent 正在复验。',take:'已暂停自动重试，等你提交修复。',review:'3 项验收标准已有证据，等你核对。',done:'交付版本 02 已归档，未对外发布。'})[s.release]
+const count=()=>Number(!s.delay&&is('fail','take','review'))+Number(s.help==='check')+Number(s.usage==='review')+Number(s.added&&!s.localDone)
+const pct=i=>[is('done','review')?5:is('retry')?3:3,s.help==='done'?3:2,s.usage==='run'?1:2,s.localDone?1:0][i]
+const total=i=>[5,3,2,1][i]
+function rail(){
+ const links=[['home','工作区','⌂'],['queue','待我处理','◫'],['records','交付记录','✓']]
+ return '<div class="brand"><i>t</i> 任务中心</div><div class="scope">DSH-APA</div>'+button('new','＋　新建目标','main wide')+'<nav>'+links.map(([id,v,symbol])=>button(id,'<span>'+symbol+'</span>'+v+(id==='queue'?'<b>'+count()+'</b>':''),s.page===id?'active':'')).join('')+'</nav><div class="scope">我的目标</div><nav>'+[0,1,2,...(s.added?[3]:[])].map(i=>button('g'+i,'<i class="dot '+['orange','green','purple',''][i]+'"></i><em>'+safe(name(i))+'</em>',s.page==='goal'&&s.goal===i?'active':'')).join('')+'</nav>'+(s.saved&&!s.added?button('new','继续编辑草稿','ghost'):'')+'<div class="railfoot">交互评审稿 · 本地模拟<br>刷新页面将重置</div>'
+}
+function queue(){
+ const items=[]
+ if(!s.delay&&is('fail','take','review'))items.push(row(tag(is('review')?'验收':'优先','warn')+'<h3>桌面端发布</h3><p>'+summary()+'</p>',button(is('fail')?'decide':is('review')?'accept':'g0',is('fail')?'查看并决定':is('review')?'核对证据':'继续跟进','main')))
+ if(s.help==='check')items.push(row(tag('内容选择','blue')+'<h3>帮助中心改版</h3><p>内容 Agent 提供了两个版本，需要确定新用户的入口。</p>',button('g1','比较版本')))
+ if(s.usage==='review')items.push(row(tag('验收','ok')+'<h3>用量分析</h3><p>周报已经生成，待你核对统计范围。</p>',button('g2','查看周报')))
+ if(s.added&&!s.localDone)items.push(row(tag('本人跟进')+'<h3>'+safe(s.draft)+'</h3>',button('g3','继续跟进')))
+ return card('待我处理 <small>'+count()+'</small>',items.join('')||empty('当前没有需要你立即处理的事项。'))+(s.delay?card('稍后处理',row('桌面端发布 · 保留阻塞，演示中可随时恢复提醒。',button('wake','恢复提醒'))):'')
+}
+function portfolio(){
+ return card('目标进度', [0,1,2,...(s.added?[3]:[])].map(i=>{
+ const st=[status(),s.help==='done'?'已归档':'等待决定',s.usage==='run'?'执行中':s.usage==='review'?'等待验收':'已归档',s.localDone?'已归档':'本人跟进'][i]
+ const copy=[summary(),s.help==='done'?'已保存选定的文案。':'等待选择入口文案。',s.usage==='run'?'分析 Agent 正在核对周报，暂时无需操作。':s.usage==='done'?'周报已归档。':'等待核对统计范围。',s.localDone?'验收记录已保存。':'打开目标查看下一步。'][i]
+ return '<button data-a="g'+i+'" class="project"><div><strong>'+safe(name(i))+'</strong><p>'+copy+'</p></div><div class="meter"><progress value="'+pct(i)+'" max="'+total(i)+'"></progress><small>'+pct(i)+' / '+total(i)+' 项通过</small></div>'+tag(st,i===0?color():st==='已归档'?'ok':st==='等待决定'?'warn':'blue')+'<span>›</span></button>'
+ }).join(''))
+}
+function home(){
+ const intro=s.events.length?'本次已记录 '+s.events.length+' 个变化。':'离开后，两个目标需要你决定，另一个目标仍在推进。'
+ return title('工作区概览',intro,button('new','＋ 新建目标','main'))+'<div class="grid"><div>'+queue()+portfolio()+'</div><div>'+card('自上次查看以来','<ol>'+[...s.events,'09:05　升级验证未通过','08:54　两个入口版本可比较','08:38　周报开始核对'].map(x=>'<li>'+safe(x)+'</li>').join('')+'</ol>')+card('执行资源',row('正在运行','<strong>'+((s.usage==='run'?1:0)+(is('retry')?1:0))+' / 2</strong>')+'<p>等待决定的任务已释放执行名额。</p>'+button('g2',s.usage==='run'?'查看用量分析 →':'查看周报 →','link'))+'</div></div>'
+}
+function decision(){
+ return title('升级后设置丢失','桌面端发布　/　验证安装与升级　/　运行 04-1',button('g0','查看全景'))+'<div class="grid"><div>'+card('升级前后对比',row('全新安装',tag('启动正常','ok'))+row('旧版本升级',tag('未通过','warn'))+'<pre>− theme     dark      scale  125%\n+ theme     default   scale  100%</pre><p>示例证据 · settings.diff · 测试 Agent · 04-1</p>')+card('影响范围','<h3>暂停 05 · 整理交付说明</h3><p>退回后只重跑构建 02 和验证 04。已有的测试样本与首轮失败记录会保留。其他目标照常运行。</p>')+'</div><div>'+card('建议退回构建','<p>增加 2 次运行，占用 1 个并行名额。若预计超预算，开始前再次询问。</p><label>修复要求<textarea id="fix" maxlength="240">'+safe(s.fix)+'</textarea></label><div class="stack">'+button('retry','退回构建并复验','main',s.offline)+button('take','本人接管，暂停重试','',s.offline)+button('later','稍后处理','link')+'</div>')+'</div></div>'
+}
+function graph(){
+ const states=['通过',is('retry','review','done')?'修复通过':'通过','通过',is('fail')?'验证失败':is('take')?'本人接管':is('retry')?'复验中':'通过',is('review','done')?'通过':'等待前置']
+ const box=i=>'<button class="node '+(s.detail===i?'chosen':'')+'" data-a="n'+i+'">'+tag('0'+(i+1)+' · '+states[i],states[i].includes('通过')?'ok':i===3&&is('fail','take')?'warn':'')+'<strong>'+steps[i]+'</strong><small>'+((i===3&&is('take'))?'本人':owners[i])+'</small></button>'
+ return '<div class="flow"><div>'+box(0)+'</div><b>→</b><div>'+box(1)+box(2)+'</div><b>→</b><div>'+box(3)+'</div><b>→</b><div>'+box(4)+'</div></div><p>02 与 03 可并行。两项都通过，04 才能运行。点选任务查看记录。</p>'
+}
+function release(){
+ let ops=is('fail')?button('decide','处理失败','main'):is('retry')?button('simulate','模拟复验通过','main',s.offline):is('take')?button('handover','模拟提交修复并复验','main',s.offline):button('accept',is('done')?'查看交付记录':'开始验收','main')
+ const detail=['本人确认交付范围，后续更改需要重新确认。',is('retry','review','done')?'02-2 已生成新的安装包，保留 02-1 供对照。':'02-1 已生成候选安装包。','03-1 保留旧版数据，重跑可复用。',summary(),is('review','done')?'05-1 已生成包含回滚步骤的发布说明。':'等待 04 通过，尚未派发。'][s.detail]
+ return title('桌面端发布',summary(),ops)+card('执行全景　'+tag(status(),color()),graph())+'<div class="grid">'+card('0'+(s.detail+1)+'　'+steps[s.detail],'<p>'+detail+'</p>'+(s.detail===3?'<pre>04-1　升级后设置被覆盖</pre>':'')+(is('retry','review','done')?'<p>修复要求 · '+safe(s.fix)+'</p>':''))+card('当前交付版本','<p>'+(is('retry','review','done')?'02 · 复用 03-1 的测试样本':'01 · 保留首轮验证证据')+'</p>'+button('home','返回工作区','link'))+'</div>'
+}
+function delivery(){
+ return title(is('done')?'交付记录 · 版本 02':'核对验收证据','桌面端发布　/　每条标准都对应本次交付的运行记录。',button('g0','返回全景'))+card('验收标准',criteria.map((v,i)=>row(tag(s.verified.includes(i)?'已核对':'待核对',s.verified.includes(i)?'ok':'')+'<h3>'+v+'</h3>'+(s.evidence===i?'<pre>'+proof[i]+'</pre>':''),button('e'+i,'查看证据')+(s.evidence===i&&!s.verified.includes(i)?button('v'+i,'确认通过','main',s.offline):''))).join(''))+card('交付范围','<p>候选安装包 02-2　·　发布说明 05-1　·　保留首轮失败记录 04-1</p>'+(is('done')?tag('已归档，未对外发布','ok'):button('archive','验收并归档（'+s.verified.length+'/3）','main',s.verified.length!==3||s.offline)+button('backfix','退回补充','',s.offline)))
+}
+function other(){
+ if(s.goal===1)return title(labels[1],s.help==='check'?'选择一个入口文案后，模拟交付检查将完成并归档。':'入口文案已确定。')+card('内容 Agent · 入口文案',['从第一个任务开始','浏览所有使用指南'].map((v,i)=>row('<h3>'+v+'</h3><p>'+(i?'方便有明确查询目的的人。':'直接带新用户走一遍新建流程。')+'</p>',s.help==='check'?button('copy'+i,'选用并归档',i?'':'main',s.offline):s.choice===i?tag('已选用','ok'):'')).join(''))
+ if(s.goal===2)return title(labels[2],'分析 Agent · 本周工作区用量')+card('周报核对',s.usage==='run'?'<p>已汇总 7 天记录，正在核对重复项。其他目标的失败不会暂停这次运行。</p>'+button('report','模拟生成周报','main',s.offline):'<pre>已核对 7 天 · 汇总 38 次运行 · 已去重 2 条</pre>'+(s.usage==='review'?button('finishReport','确认并归档','main',s.offline):tag('已归档','ok')))
+ return title(safe(s.draft),'本人跟进 · 单任务快速路径')+card('验收标准','<p>'+safe(s.criteria)+'</p>'+(s.localDone?'<pre>'+safe(s.localNote)+'</pre>':'<label>验收结果<input id="note" maxlength="120" placeholder="记录实际交付情况"></label>'+button('local','确认结果并归档','main',s.offline)))
+}
+function create(){
+ return title('新建目标','在原型中试填一项本人跟进的目标，或打开已有的多 Agent 示例。')+'<div class="grid">'+card('你要交付什么？','<label>目标名称<input id="draft" maxlength="50" placeholder="例如，完成迁移说明" value="'+safe(s.draft)+'"></label><label>怎样算完成？<textarea id="criteria" maxlength="200" placeholder="例如，新用户按文档完成一次迁移">'+safe(s.criteria)+'</textarea></label>'+button('add','确认建立','main',s.offline)+button('save','暂存草稿'))+card('复杂目标','<p>先核对任务拆分、执行者与依赖，再确认可写范围和并行上限。</p><a href="01-plan.svg" target="_blank" rel="noopener">查看计划设计稿 ↗</a><br>'+button('g0','查看执行示例 →','link'))+'</div>'
+}
+function records(){
+ const ids=[is('done')?0:-1,s.help==='done'?1:-1,s.usage==='done'?2:-1,s.localDone?3:-1].filter(i=>i>=0)
+ return title('交付记录','按目标回看已经确认的结果。')+card('已归档',ids.length?ids.map(i=>row(safe(name(i)),button(i?'g'+i:'accept','查看记录'))).join(''):empty('完成验收的目标会出现在这里。'))
+}
+function render(){
+ const pages={home,queue:()=>title('待我处理','同一个原因只提醒一次。')+queue(),goal:()=>s.goal===0?release():other(),new:create,decide:decision,accept:delivery,records}
+ $('side').innerHTML=rail()
+ $('top').innerHTML='<span>DSH-APA　 /　 任务中心</span><div>'+button('offline',s.offline?'恢复连接':'模拟离线','link')+button('reset','重置演示')+'</div>'
+ $('body').innerHTML=(s.offline?'<div class="alert">离线演示 · 已暂停提交，草稿继续保留。</div>':'')+(s.notice?'<div class="alert" role="status">'+safe(s.notice)+'</div>':'')+pages[s.page]()
+}
+function go(a){
+ s.notice=''
+ const log=x=>s.events.unshift(x)
+ if(a==='reset')s=initial()
+ else if(a==='offline')s.offline=!s.offline
+ else if(a==='home'||a==='records'||a==='queue')s.page=a
+ else if(a==='new'){s.page=s.added?'goal':'new';if(s.added){s.goal=3;s.notice='评审原型支持试建一个目标。重置演示可重新试建。'}}
+ else if(a==='save'){s.saved=true;s.page='home';s.notice='草稿在本次演示中保留。'}
+ else if(/^g[0-3]$/.test(a)){s.goal=+a[1];s.page='goal';s.detail=3}
+ else if(/^n[0-4]$/.test(a))s.detail=+a[1]
+ else if(a==='decide'&&is('fail'))s.page='decide'
+ else if(a==='later'){s.page='home';s.delay=true;log('已暂缓发布提醒，依赖继续等待')}
+ else if(a==='wake')s.delay=false
+ else if(a==='accept'&&is('review','done'))s.page='accept'
+ else if(/^e[012]$/.test(a))s.evidence=+a[1]
+ else if(s.offline)s.notice='恢复连接后再提交。'
+ else if(a==='add'&&!s.added){
+ if(!s.draft.trim()||!s.criteria.trim())s.notice='请写下目标和验收标准。'
+ else{s.added=true;s.saved=false;s.goal=3;s.page='goal';log('已建立本人跟进的目标')}
+ }
+ else if(a==='local'){if(!s.localNote?.trim())s.notice='请填写验收结果。';else{s.localDone=true;s.page='records'}}
+ else if(['retry','take','handover'].includes(a)){
+ s.release=a==='take'?'take':'retry';s.delay=false;s.goal=0;s.detail=3;s.page='goal';log(is('take')?'本人接管验证':'已提交修复版本，正在复验')}
+ else if(a==='simulate'&&is('retry')){s.release='review';s.page='accept';s.evidence=-1;s.verified=[];log('验证与交付说明均已完成')}
+ else if(/^v[012]$/.test(a)&&is('review')&&s.evidence===+a[1]&&!s.verified.includes(+a[1]))s.verified.push(+a[1])
+ else if(a==='archive'&&is('review')&&s.verified.length===3){s.release='done';s.page='records';log('桌面端发布已归档')}
+ else if(a==='backfix'){s.release='fail';s.verified=[];s.evidence=-1;s.page='decide';log('退回补充并重新核验')}
+ else if(/^copy[01]$/.test(a)){s.choice=+a[4];s.help='done';s.page='home';log('帮助中心已选用文案并归档')}
+ else if(a==='report'){s.usage='review';log('用量周报已生成')}
+ else if(a==='finishReport'){s.usage='done';s.page='records';log('用量周报已归档')}
+ render()
+}
+document.addEventListener('input',e=>{const k=e.target.id;if(['draft','fix','criteria','note'].includes(k))s[k==='note'?'localNote':k]=e.target.value})
+document.addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(!b||b.disabled)return;const prev=s.page;go(b.dataset.a);if(prev!==s.page){$('body').focus();window.scrollTo(0,0)}else document.querySelector('button[data-a="'+b.dataset.a+'"]')?.focus({preventScroll:true})})
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&s.page!=='home')go('home')})
+render()
+</script></body></html>
