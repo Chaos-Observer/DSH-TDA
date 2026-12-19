@@ -4,7 +4,7 @@
 
 [通用项目与多成果交付](GENERAL-PROJECTS.md) · [自主执行](AUTONOMY.md)。下文手动验收流程仍可单独使用。
 
-[本版交付与验证](./DELIVERY.md) · [深色概览](./desk-dark.png) · [协作运行记录](./agent-lanes.png)
+[当前使用指南](README.md) · [f8750309 交付与验证](./DELIVERY.md) · [深色概览](./desk-dark.png) · [协作运行记录](./agent-lanes.png)
 
 在 DSH 会话右栏打开「任务全景」。概览显示待决策、待核对、可着手和有阻碍的任务。项目下有看板、目标、依赖图，协作下有编排和分工，待处理下有收件箱和决策，成果保留可追溯的交付内容。焦点在工作区时，Ctrl+K 搜索目标、任务、证据或记录，Alt+左右方向键切换近期视图。
 
@@ -80,7 +80,7 @@
 
 [展开工作区](./workspace.png) · [初次使用](./start.png) · [窄屏概览](./overview.png) · [宽屏概览](./panorama.png) · [文字协作](./collaboration.png) · [原生子会话](./native-child.png) · [交付记录](./delivery.png) · [成果中心](./artifacts.png) · [文件交付预览](./file-preview.png) · [交付状态和撤回副本](./file-status.png)
 
-## 验收依据
+## 阶段验收依据
 
 - Harness 原有 88 项回归和新增 3 项成果与额度测试通过。
 - Harness 类型检查通过。
@@ -93,7 +93,7 @@
 - 正式 DSH 的安装链接已核对。真实模型的对话工具选择仍待验证。新版桌面接口包含 workspaceVersion 2 和 nativeVersion 1。
 - 正式任务库不写入测试数据，不启动模型运行。
 
-## 下一项交付必须满足的条件
+## 当时拟定的下一阶段验收条件
 
 两种执行方式均禁用 Agent 工具。已支持由用户确认后新增工作区报告和撤回，任务详情提供单文件替换、检查及恢复。准备单输出额度独立计算，尚未计入任务池的统一预算。
 
