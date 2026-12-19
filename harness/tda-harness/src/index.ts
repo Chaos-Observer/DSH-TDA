@@ -6,4 +6,7 @@
  */
 export * from './daemon.ts';
 export * from './runtime.ts';
+export * from './dsh-bridge.ts';
+export { default as tdaCordisPlugin, type DshTdaPluginConfig } from './cordis-plugin.ts';
+export { default } from './cordis-plugin.ts';
 export * from './llmSeams.ts';
