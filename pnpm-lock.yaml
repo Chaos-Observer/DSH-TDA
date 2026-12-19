@@ -184,24 +184,84 @@ importers:
       '@tda/testkit':
         specifier: workspace:*
         version: link:../../packages/tda-testkit
+      tda-coach:
+        specifier: workspace:*
+        version: link:../../plugins/tda-coach
       tda-context:
         specifier: workspace:*
         version: link:../../plugins/tda-context
+      tda-display:
+        specifier: workspace:*
+        version: link:../../plugins/tda-display
+      tda-drift:
+        specifier: workspace:*
+        version: link:../../plugins/tda-drift
+      tda-executor:
+        specifier: workspace:*
+        version: link:../../plugins/tda-executor
       tda-goal-state:
         specifier: workspace:*
         version: link:../../plugins/tda-goal-state
+      tda-governance:
+        specifier: workspace:*
+        version: link:../../plugins/tda-governance
+      tda-graph:
+        specifier: workspace:*
+        version: link:../../plugins/tda-graph
+      tda-identity:
+        specifier: workspace:*
+        version: link:../../plugins/tda-identity
+      tda-intake:
+        specifier: workspace:*
+        version: link:../../plugins/tda-intake
+      tda-knowledge:
+        specifier: workspace:*
+        version: link:../../plugins/tda-knowledge
+      tda-maintenance:
+        specifier: workspace:*
+        version: link:../../plugins/tda-maintenance
+      tda-meta-thinking:
+        specifier: workspace:*
+        version: link:../../plugins/tda-meta-thinking
+      tda-planner:
+        specifier: workspace:*
+        version: link:../../plugins/tda-planner
+      tda-plugin-scout:
+        specifier: workspace:*
+        version: link:../../plugins/tda-plugin-scout
+      tda-predictor:
+        specifier: workspace:*
+        version: link:../../plugins/tda-predictor
+      tda-recall:
+        specifier: workspace:*
+        version: link:../../plugins/tda-recall
+      tda-security:
+        specifier: workspace:*
+        version: link:../../plugins/tda-security
+      tda-skill-registry:
+        specifier: workspace:*
+        version: link:../../plugins/tda-skill-registry
       tda-smoke:
         specifier: workspace:*
         version: link:../../plugins/tda-smoke
       tda-subagent-dispatch:
         specifier: workspace:*
         version: link:../../plugins/tda-subagent-dispatch
+      tda-supervision:
+        specifier: workspace:*
+        version: link:../../plugins/tda-supervision
       tda-task-pool:
         specifier: workspace:*
         version: link:../../plugins/tda-task-pool
       tda-timeline:
         specifier: workspace:*
         version: link:../../plugins/tda-timeline
+      tda-trajectory:
+        specifier: workspace:*
+        version: link:../../plugins/tda-trajectory
+      tda-workflow:
+        specifier: workspace:*
+        version: link:../../plugins/tda-workflow
       tda-workspace:
         specifier: workspace:*
         version: link:../../plugins/tda-workspace
@@ -209,6 +269,9 @@ importers:
       '@types/node':
         specifier: ^22.20.0
         version: 22.20.4
+      esbuild:
+        specifier: ^0.21.5
+        version: 0.21.5
       typescript:
         specifier: ^6.0.3
         version: 6.0.3
@@ -251,6 +314,28 @@ importers:
         specifier: ^4.1.8
         version: 4.1.11(@types/node@22.20.4)(vite@8.3.0(@types/node@22.20.4))
 
+  plugins/tda-coach:
+    dependencies:
+      '@tda/kernel':
+        specifier: workspace:*
+        version: link:../../packages/tda-kernel
+      '@tda/testkit':
+        specifier: workspace:*
+        version: link:../../packages/tda-testkit
+      zod:
+        specifier: ^4.4.3
+        version: 4.6.5
+    devDependencies:
+      '@types/node':
+        specifier: ^22.20.0
+        version: 22.20.4
+      typescript:
+        specifier: ^6.0.3
+        version: 6.0.3
+      vitest:
+        specifier: ^4.1.8
+        version: 4.1.11(@types/node@22.20.4)(vite@8.3.0(@types/node@22.20.4))
+
   plugins/tda-context:
     dependencies:
       '@tda/kernel':
@@ -273,7 +358,353 @@ importers:
         specifier: ^4.1.8
         version: 4.1.11(@types/node@22.20.4)(vite@8.3.0(@types/node@22.20.4))
 
+  plugins/tda-display:
+    dependencies:
+      '@tda/kernel':
+        specifier: workspace:*
+        version: link:../../packages/tda-kernel
+    devDependencies:
+      '@types/node':
+        specifier: ^22.20.0
+        version: 22.20.4
+      typescript:
+        specifier: ^6.0.3
+        version: 6.0.3
+      vitest:
+        specifier: ^4.1.8
+        version: 4.1.11(@types/node@22.20.4)(vite@8.3.0(@types/node@22.20.4))
+
+  plugins/tda-drift:
+    dependencies:
+      '@tda/kernel':
+        specifier: workspace:*
+        version: link:../../packages/tda-kernel
+      '@tda/testkit':
+        specifier: workspace:*
+        version: link:../../packages/tda-testkit
+      zod:
+        specifier: ^4.4.3
+        version: 4.6.5
+    devDependencies:
+      '@types/node':
+        specifier: ^22.20.0
+        version: 22.20.4
+      typescript:
+        specifier: ^6.0.3
+        version: 6.0.3
+      vitest:
+        specifier: ^4.1.8
+        version: 4.1.11(@types/node@22.20.4)(vite@8.3.0(@types/node@22.20.4))
+
+  plugins/tda-executor:
+    dependencies:
+      '@tda/kernel':
+        specifier: workspace:*
+        version: link:../../packages/tda-kernel
+      '@tda/testkit':
+        specifier: workspace:*
+        version: link:../../packages/tda-testkit
+      zod:
+        specifier: ^4.4.3
+        version: 4.6.5
+    devDependencies:
+      '@types/node':
+        specifier: ^22.20.0
+        version: 22.20.4
+      typescript:
+        specifier: ^6.0.3
+        version: 6.0.3
+      vitest:
+        specifier: ^4.1.8
+        version: 4.1.11(@types/node@22.20.4)(vite@8.3.0(@types/node@22.20.4))
+
   plugins/tda-goal-state:
+    dependencies:
+      '@tda/kernel':
+        specifier: workspace:*
+        version: link:../../packages/tda-kernel
+      '@tda/testkit':
+        specifier: workspace:*
+        version: link:../../packages/tda-testkit
+      zod:
+        specifier: ^4.4.3
+        version: 4.6.5
+    devDependencies:
+      '@types/node':
+        specifier: ^22.20.0
+        version: 22.20.4
+      typescript:
+        specifier: ^6.0.3
+        version: 6.0.3
+      vitest:
+        specifier: ^4.1.8
+        version: 4.1.11(@types/node@22.20.4)(vite@8.3.0(@types/node@22.20.4))
+
+  plugins/tda-governance:
+    dependencies:
+      '@tda/kernel':
+        specifier: workspace:*
+        version: link:../../packages/tda-kernel
+      '@tda/testkit':
+        specifier: workspace:*
+        version: link:../../packages/tda-testkit
+      zod:
+        specifier: ^4.4.3
+        version: 4.6.5
+    devDependencies:
+      '@types/node':
+        specifier: ^22.20.0
+        version: 22.20.4
+      typescript:
+        specifier: ^6.0.3
+        version: 6.0.3
+      vitest:
+        specifier: ^4.1.8
+        version: 4.1.11(@types/node@22.20.4)(vite@8.3.0(@types/node@22.20.4))
+
+  plugins/tda-graph:
+    dependencies:
+      '@tda/kernel':
+        specifier: workspace:*
+        version: link:../../packages/tda-kernel
+      '@tda/testkit':
+        specifier: workspace:*
+        version: link:../../packages/tda-testkit
+      zod:
+        specifier: ^4.4.3
+        version: 4.6.5
+    devDependencies:
+      '@types/node':
+        specifier: ^22.20.0
+        version: 22.20.4
+      typescript:
+        specifier: ^6.0.3
+        version: 6.0.3
+      vitest:
+        specifier: ^4.1.8
+        version: 4.1.11(@types/node@22.20.4)(vite@8.3.0(@types/node@22.20.4))
+
+  plugins/tda-identity:
+    dependencies:
+      '@tda/kernel':
+        specifier: workspace:*
+        version: link:../../packages/tda-kernel
+      '@tda/testkit':
+        specifier: workspace:*
+        version: link:../../packages/tda-testkit
+      zod:
+        specifier: ^4.4.3
+        version: 4.6.5
+    devDependencies:
+      '@types/node':
+        specifier: ^22.20.0
+        version: 22.20.4
+      typescript:
+        specifier: ^6.0.3
+        version: 6.0.3
+      vitest:
+        specifier: ^4.1.8
+        version: 4.1.11(@types/node@22.20.4)(vite@8.3.0(@types/node@22.20.4))
+
+  plugins/tda-intake:
+    dependencies:
+      '@tda/kernel':
+        specifier: workspace:*
+        version: link:../../packages/tda-kernel
+      '@tda/testkit':
+        specifier: workspace:*
+        version: link:../../packages/tda-testkit
+      zod:
+        specifier: ^4.4.3
+        version: 4.6.5
+    devDependencies:
+      '@types/node':
+        specifier: ^22.20.0
+        version: 22.20.4
+      typescript:
+        specifier: ^6.0.3
+        version: 6.0.3
+      vitest:
+        specifier: ^4.1.8
+        version: 4.1.11(@types/node@22.20.4)(vite@8.3.0(@types/node@22.20.4))
+
+  plugins/tda-knowledge:
+    dependencies:
+      '@tda/kernel':
+        specifier: workspace:*
+        version: link:../../packages/tda-kernel
+      '@tda/testkit':
+        specifier: workspace:*
+        version: link:../../packages/tda-testkit
+      zod:
+        specifier: ^4.4.3
+        version: 4.6.5
+    devDependencies:
+      '@types/node':
+        specifier: ^22.20.0
+        version: 22.20.4
+      typescript:
+        specifier: ^6.0.3
+        version: 6.0.3
+      vitest:
+        specifier: ^4.1.8
+        version: 4.1.11(@types/node@22.20.4)(vite@8.3.0(@types/node@22.20.4))
+
+  plugins/tda-maintenance:
+    dependencies:
+      '@tda/kernel':
+        specifier: workspace:*
+        version: link:../../packages/tda-kernel
+      '@tda/testkit':
+        specifier: workspace:*
+        version: link:../../packages/tda-testkit
+      zod:
+        specifier: ^4.4.3
+        version: 4.6.5
+    devDependencies:
+      '@types/node':
+        specifier: ^22.20.0
+        version: 22.20.4
+      typescript:
+        specifier: ^6.0.3
+        version: 6.0.3
+      vitest:
+        specifier: ^4.1.8
+        version: 4.1.11(@types/node@22.20.4)(vite@8.3.0(@types/node@22.20.4))
+
+  plugins/tda-meta-thinking:
+    dependencies:
+      '@tda/kernel':
+        specifier: workspace:*
+        version: link:../../packages/tda-kernel
+      '@tda/testkit':
+        specifier: workspace:*
+        version: link:../../packages/tda-testkit
+      zod:
+        specifier: ^4.4.3
+        version: 4.6.5
+    devDependencies:
+      '@types/node':
+        specifier: ^22.20.0
+        version: 22.20.4
+      typescript:
+        specifier: ^6.0.3
+        version: 6.0.3
+      vitest:
+        specifier: ^4.1.8
+        version: 4.1.11(@types/node@22.20.4)(vite@8.3.0(@types/node@22.20.4))
+
+  plugins/tda-planner:
+    dependencies:
+      '@tda/kernel':
+        specifier: workspace:*
+        version: link:../../packages/tda-kernel
+      '@tda/testkit':
+        specifier: workspace:*
+        version: link:../../packages/tda-testkit
+      zod:
+        specifier: ^4.4.3
+        version: 4.6.5
+    devDependencies:
+      '@types/node':
+        specifier: ^22.20.0
+        version: 22.20.4
+      typescript:
+        specifier: ^6.0.3
+        version: 6.0.3
+      vitest:
+        specifier: ^4.1.8
+        version: 4.1.11(@types/node@22.20.4)(vite@8.3.0(@types/node@22.20.4))
+
+  plugins/tda-plugin-scout:
+    dependencies:
+      '@tda/kernel':
+        specifier: workspace:*
+        version: link:../../packages/tda-kernel
+      '@tda/testkit':
+        specifier: workspace:*
+        version: link:../../packages/tda-testkit
+      zod:
+        specifier: ^4.4.3
+        version: 4.6.5
+    devDependencies:
+      '@types/node':
+        specifier: ^22.20.0
+        version: 22.20.4
+      typescript:
+        specifier: ^6.0.3
+        version: 6.0.3
+      vitest:
+        specifier: ^4.1.8
+        version: 4.1.11(@types/node@22.20.4)(vite@8.3.0(@types/node@22.20.4))
+
+  plugins/tda-predictor:
+    dependencies:
+      '@tda/kernel':
+        specifier: workspace:*
+        version: link:../../packages/tda-kernel
+      '@tda/testkit':
+        specifier: workspace:*
+        version: link:../../packages/tda-testkit
+      zod:
+        specifier: ^4.4.3
+        version: 4.6.5
+    devDependencies:
+      '@types/node':
+        specifier: ^22.20.0
+        version: 22.20.4
+      typescript:
+        specifier: ^6.0.3
+        version: 6.0.3
+      vitest:
+        specifier: ^4.1.8
+        version: 4.1.11(@types/node@22.20.4)(vite@8.3.0(@types/node@22.20.4))
+
+  plugins/tda-recall:
+    dependencies:
+      '@tda/kernel':
+        specifier: workspace:*
+        version: link:../../packages/tda-kernel
+      '@tda/testkit':
+        specifier: workspace:*
+        version: link:../../packages/tda-testkit
+      zod:
+        specifier: ^4.4.3
+        version: 4.6.5
+    devDependencies:
+      '@types/node':
+        specifier: ^22.20.0
+        version: 22.20.4
+      typescript:
+        specifier: ^6.0.3
+        version: 6.0.3
+      vitest:
+        specifier: ^4.1.8
+        version: 4.1.11(@types/node@22.20.4)(vite@8.3.0(@types/node@22.20.4))
+
+  plugins/tda-security:
+    dependencies:
+      '@tda/kernel':
+        specifier: workspace:*
+        version: link:../../packages/tda-kernel
+      '@tda/testkit':
+        specifier: workspace:*
+        version: link:../../packages/tda-testkit
+      zod:
+        specifier: ^4.4.3
+        version: 4.6.5
+    devDependencies:
+      '@types/node':
+        specifier: ^22.20.0
+        version: 22.20.4
+      typescript:
+        specifier: ^6.0.3
+        version: 6.0.3
+      vitest:
+        specifier: ^4.1.8
+        version: 4.1.11(@types/node@22.20.4)(vite@8.3.0(@types/node@22.20.4))
+
+  plugins/tda-skill-registry:
     dependencies:
       '@tda/kernel':
         specifier: workspace:*
@@ -318,6 +749,28 @@ importers:
         version: 4.1.11(@types/node@22.20.4)(vite@8.3.0(@types/node@22.20.4))
 
   plugins/tda-subagent-dispatch:
+    dependencies:
+      '@tda/kernel':
+        specifier: workspace:*
+        version: link:../../packages/tda-kernel
+      '@tda/testkit':
+        specifier: workspace:*
+        version: link:../../packages/tda-testkit
+      zod:
+        specifier: ^4.4.3
+        version: 4.6.5
+    devDependencies:
+      '@types/node':
+        specifier: ^22.20.0
+        version: 22.20.4
+      typescript:
+        specifier: ^6.0.3
+        version: 6.0.3
+      vitest:
+        specifier: ^4.1.8
+        version: 4.1.11(@types/node@22.20.4)(vite@8.3.0(@types/node@22.20.4))
+
+  plugins/tda-supervision:
     dependencies:
       '@tda/kernel':
         specifier: workspace:*
@@ -405,6 +858,28 @@ importers:
         specifier: ^4.1.8
         version: 4.1.11(@types/node@22.20.4)(vite@8.3.0(@types/node@22.20.4))
 
+  plugins/tda-workflow:
+    dependencies:
+      '@tda/kernel':
+        specifier: workspace:*
+        version: link:../../packages/tda-kernel
+      '@tda/testkit':
+        specifier: workspace:*
+        version: link:../../packages/tda-testkit
+      zod:
+        specifier: ^4.4.3
+        version: 4.6.5
+    devDependencies:
+      '@types/node':
+        specifier: ^22.20.0
+        version: 22.20.4
+      typescript:
+        specifier: ^6.0.3
+        version: 6.0.3
+      vitest:
+        specifier: ^4.1.8
+        version: 4.1.11(@types/node@22.20.4)(vite@8.3.0(@types/node@22.20.4))
+
   plugins/tda-workspace:
     dependencies:
       '@tda/kernel':
@@ -428,6 +903,144 @@ importers:
         version: 4.1.11(@types/node@22.20.4)(vite@8.3.0(@types/node@22.20.4))
 
 packages:
+
+  '@esbuild/aix-ppc64@0.21.5':
+    resolution: {integrity: sha512-1SDgH6ZSPTlggy1yI6+Dbkiz8xzpHJEVAlF/AM1tHPLsf5STom9rwtjE4hKAF20FfXXNTFqEYXyJNWh1GiZedQ==}
+    engines: {node: '>=12'}
+    cpu: [ppc64]
+    os: [aix]
+
+  '@esbuild/android-arm64@0.21.5':
+    resolution: {integrity: sha512-c0uX9VAUBQ7dTDCjq+wdyGLowMdtR/GoC2U5IYk/7D1H1JYC0qseD7+11iMP2mRLN9RcCMRcjC4YMclCzGwS/A==}
+    engines: {node: '>=12'}
+    cpu: [arm64]
+    os: [android]
+
+  '@esbuild/android-arm@0.21.5':
+    resolution: {integrity: sha512-vCPvzSjpPHEi1siZdlvAlsPxXl7WbOVUBBAowWug4rJHb68Ox8KualB+1ocNvT5fjv6wpkX6o/iEpbDrf68zcg==}
+    engines: {node: '>=12'}
+    cpu: [arm]
+    os: [android]
+
+  '@esbuild/android-x64@0.21.5':
+    resolution: {integrity: sha512-D7aPRUUNHRBwHxzxRvp856rjUHRFW1SdQATKXH2hqA0kAZb1hKmi02OpYRacl0TxIGz/ZmXWlbZgjwWYaCakTA==}
+    engines: {node: '>=12'}
+    cpu: [x64]
+    os: [android]
+
+  '@esbuild/darwin-arm64@0.21.5':
+    resolution: {integrity: sha512-DwqXqZyuk5AiWWf3UfLiRDJ5EDd49zg6O9wclZ7kUMv2WRFr4HKjXp/5t8JZ11QbQfUS6/cRCKGwYhtNAY88kQ==}
+    engines: {node: '>=12'}
+    cpu: [arm64]
+    os: [darwin]
+
+  '@esbuild/darwin-x64@0.21.5':
+    resolution: {integrity: sha512-se/JjF8NlmKVG4kNIuyWMV/22ZaerB+qaSi5MdrXtd6R08kvs2qCN4C09miupktDitvh8jRFflwGFBQcxZRjbw==}
+    engines: {node: '>=12'}
+    cpu: [x64]
+    os: [darwin]
+
+  '@esbuild/freebsd-arm64@0.21.5':
+    resolution: {integrity: sha512-5JcRxxRDUJLX8JXp/wcBCy3pENnCgBR9bN6JsY4OmhfUtIHe3ZW0mawA7+RDAcMLrMIZaf03NlQiX9DGyB8h4g==}
+    engines: {node: '>=12'}
+    cpu: [arm64]
+    os: [freebsd]
+
+  '@esbuild/freebsd-x64@0.21.5':
+    resolution: {integrity: sha512-J95kNBj1zkbMXtHVH29bBriQygMXqoVQOQYA+ISs0/2l3T9/kj42ow2mpqerRBxDJnmkUDCaQT/dfNXWX/ZZCQ==}
+    engines: {node: '>=12'}
+    cpu: [x64]
+    os: [freebsd]
+
+  '@esbuild/linux-arm64@0.21.5':
+    resolution: {integrity: sha512-ibKvmyYzKsBeX8d8I7MH/TMfWDXBF3db4qM6sy+7re0YXya+K1cem3on9XgdT2EQGMu4hQyZhan7TeQ8XkGp4Q==}
+    engines: {node: '>=12'}
+    cpu: [arm64]
+    os: [linux]
+
+  '@esbuild/linux-arm@0.21.5':
+    resolution: {integrity: sha512-bPb5AHZtbeNGjCKVZ9UGqGwo8EUu4cLq68E95A53KlxAPRmUyYv2D6F0uUI65XisGOL1hBP5mTronbgo+0bFcA==}
+    engines: {node: '>=12'}
+    cpu: [arm]
+    os: [linux]
+
+  '@esbuild/linux-ia32@0.21.5':
+    resolution: {integrity: sha512-YvjXDqLRqPDl2dvRODYmmhz4rPeVKYvppfGYKSNGdyZkA01046pLWyRKKI3ax8fbJoK5QbxblURkwK/MWY18Tg==}
+    engines: {node: '>=12'}
+    cpu: [ia32]
+    os: [linux]
+
+  '@esbuild/linux-loong64@0.21.5':
+    resolution: {integrity: sha512-uHf1BmMG8qEvzdrzAqg2SIG/02+4/DHB6a9Kbya0XDvwDEKCoC8ZRWI5JJvNdUjtciBGFQ5PuBlpEOXQj+JQSg==}
+    engines: {node: '>=12'}
+    cpu: [loong64]
+    os: [linux]
+
+  '@esbuild/linux-mips64el@0.21.5':
+    resolution: {integrity: sha512-IajOmO+KJK23bj52dFSNCMsz1QP1DqM6cwLUv3W1QwyxkyIWecfafnI555fvSGqEKwjMXVLokcV5ygHW5b3Jbg==}
+    engines: {node: '>=12'}
+    cpu: [mips64el]
+    os: [linux]
+
+  '@esbuild/linux-ppc64@0.21.5':
+    resolution: {integrity: sha512-1hHV/Z4OEfMwpLO8rp7CvlhBDnjsC3CttJXIhBi+5Aj5r+MBvy4egg7wCbe//hSsT+RvDAG7s81tAvpL2XAE4w==}
+    engines: {node: '>=12'}
+    cpu: [ppc64]
+    os: [linux]
+
+  '@esbuild/linux-riscv64@0.21.5':
+    resolution: {integrity: sha512-2HdXDMd9GMgTGrPWnJzP2ALSokE/0O5HhTUvWIbD3YdjME8JwvSCnNGBnTThKGEB91OZhzrJ4qIIxk/SBmyDDA==}
+    engines: {node: '>=12'}
+    cpu: [riscv64]
+    os: [linux]
+
+  '@esbuild/linux-s390x@0.21.5':
+    resolution: {integrity: sha512-zus5sxzqBJD3eXxwvjN1yQkRepANgxE9lgOW2qLnmr8ikMTphkjgXu1HR01K4FJg8h1kEEDAqDcZQtbrRnB41A==}
+    engines: {node: '>=12'}
+    cpu: [s390x]
+    os: [linux]
+
+  '@esbuild/linux-x64@0.21.5':
+    resolution: {integrity: sha512-1rYdTpyv03iycF1+BhzrzQJCdOuAOtaqHTWJZCWvijKD2N5Xu0TtVC8/+1faWqcP9iBCWOmjmhoH94dH82BxPQ==}
+    engines: {node: '>=12'}
+    cpu: [x64]
+    os: [linux]
+
+  '@esbuild/netbsd-x64@0.21.5':
+    resolution: {integrity: sha512-Woi2MXzXjMULccIwMnLciyZH4nCIMpWQAs049KEeMvOcNADVxo0UBIQPfSmxB3CWKedngg7sWZdLvLczpe0tLg==}
+    engines: {node: '>=12'}
+    cpu: [x64]
+    os: [netbsd]
+
+  '@esbuild/openbsd-x64@0.21.5':
+    resolution: {integrity: sha512-HLNNw99xsvx12lFBUwoT8EVCsSvRNDVxNpjZ7bPn947b8gJPzeHWyNVhFsaerc0n3TsbOINvRP2byTZ5LKezow==}
+    engines: {node: '>=12'}
+    cpu: [x64]
+    os: [openbsd]
+
+  '@esbuild/sunos-x64@0.21.5':
+    resolution: {integrity: sha512-6+gjmFpfy0BHU5Tpptkuh8+uw3mnrvgs+dSPQXQOv3ekbordwnzTVEb4qnIvQcYXq6gzkyTnoZ9dZG+D4garKg==}
+    engines: {node: '>=12'}
+    cpu: [x64]
+    os: [sunos]
+
+  '@esbuild/win32-arm64@0.21.5':
+    resolution: {integrity: sha512-Z0gOTd75VvXqyq7nsl93zwahcTROgqvuAcYDUr+vOv8uHhNSKROyU961kgtCD1e95IqPKSQKH7tBTslnS3tA8A==}
+    engines: {node: '>=12'}
+    cpu: [arm64]
+    os: [win32]
+
+  '@esbuild/win32-ia32@0.21.5':
+    resolution: {integrity: sha512-SWXFF1CL2RVNMaVs+BBClwtfZSvDgtL//G/smwAc5oVK/UPu2Gu9tIaRgFmYFFKrmg3SyAjSrElf0TiJ1v8fYA==}
+    engines: {node: '>=12'}
+    cpu: [ia32]
+    os: [win32]
+
+  '@esbuild/win32-x64@0.21.5':
+    resolution: {integrity: sha512-tQd/1efJuzPC6rCFwEvLtci/xNFcTZknmXs98FYDfGE4wP9ClFV98nyKrzJKVPMhdDnjzLhdUyMX4PsQAPjwIw==}
+    engines: {node: '>=12'}
+    cpu: [x64]
+    os: [win32]
 
   '@jridgewell/sourcemap-codec@1.6.0':
     resolution: {integrity: sha512-T7jf+5zgsZHwNJ4lvQ7/aezbyk0nNX+zJVWpmHA7VYsEx7a7qr5Rg5IbtJFqkgze5Y2sruq1RUY8Q837Od7iFw==}
@@ -595,6 +1208,11 @@ packages:
 
   es-module-lexer@2.3.2:
     resolution: {integrity: sha512-poHGpORABojJJucnV9KbOavETW8lBVnphkW77ER5/BQ5Fz7oXSoCNek7IH3vR5nRjdsEz926ibFYX8KtLQmdyw==}
+
+  esbuild@0.21.5:
+    resolution: {integrity: sha512-mg3OPMV4hXywwpoDxu3Qda5xCKQi+vCTZq8S9J/EpkhB2HzKXq4SNFZE3+NK93JYxc8VMSep+lOUSC/RVKaBqw==}
+    engines: {node: '>=12'}
+    hasBin: true
 
   estree-walker@3.0.3:
     resolution: {integrity: sha512-7RUKfXgSMMkzt6ZuXmqapOurLGPPfgj6l9uRZ7lRGolvk0y2yocc35LdcxKC5PQZdn2DMqioAQ2NoWcrTKmm6g==}
@@ -852,6 +1470,75 @@ packages:
 
 snapshots:
 
+  '@esbuild/aix-ppc64@0.21.5':
+    optional: true
+
+  '@esbuild/android-arm64@0.21.5':
+    optional: true
+
+  '@esbuild/android-arm@0.21.5':
+    optional: true
+
+  '@esbuild/android-x64@0.21.5':
+    optional: true
+
+  '@esbuild/darwin-arm64@0.21.5':
+    optional: true
+
+  '@esbuild/darwin-x64@0.21.5':
+    optional: true
+
+  '@esbuild/freebsd-arm64@0.21.5':
+    optional: true
+
+  '@esbuild/freebsd-x64@0.21.5':
+    optional: true
+
+  '@esbuild/linux-arm64@0.21.5':
+    optional: true
+
+  '@esbuild/linux-arm@0.21.5':
+    optional: true
+
+  '@esbuild/linux-ia32@0.21.5':
+    optional: true
+
+  '@esbuild/linux-loong64@0.21.5':
+    optional: true
+
+  '@esbuild/linux-mips64el@0.21.5':
+    optional: true
+
+  '@esbuild/linux-ppc64@0.21.5':
+    optional: true
+
+  '@esbuild/linux-riscv64@0.21.5':
+    optional: true
+
+  '@esbuild/linux-s390x@0.21.5':
+    optional: true
+
+  '@esbuild/linux-x64@0.21.5':
+    optional: true
+
+  '@esbuild/netbsd-x64@0.21.5':
+    optional: true
+
+  '@esbuild/openbsd-x64@0.21.5':
+    optional: true
+
+  '@esbuild/sunos-x64@0.21.5':
+    optional: true
+
+  '@esbuild/win32-arm64@0.21.5':
+    optional: true
+
+  '@esbuild/win32-ia32@0.21.5':
+    optional: true
+
+  '@esbuild/win32-x64@0.21.5':
+    optional: true
+
   '@jridgewell/sourcemap-codec@1.6.0': {}
 
   '@oxc-project/types@0.150.0': {}
@@ -933,7 +1620,7 @@ snapshots:
       estree-walker: 3.0.3
       magic-string: 0.30.21
     optionalDependencies:
-      vite: 8.3.0(@types/node@22.20.4)
+      vite: 8.3.0(@types/node@22.20.4)(esbuild@0.21.5)
 
   '@vitest/pretty-format@4.1.11':
     dependencies:
@@ -968,6 +1655,32 @@ snapshots:
   detect-libc@2.1.2: {}
 
   es-module-lexer@2.3.2: {}
+
+  esbuild@0.21.5:
+    optionalDependencies:
+      '@esbuild/aix-ppc64': 0.21.5
+      '@esbuild/android-arm': 0.21.5
+      '@esbuild/android-arm64': 0.21.5
+      '@esbuild/android-x64': 0.21.5
+      '@esbuild/darwin-arm64': 0.21.5
+      '@esbuild/darwin-x64': 0.21.5
+      '@esbuild/freebsd-arm64': 0.21.5
+      '@esbuild/freebsd-x64': 0.21.5
+      '@esbuild/linux-arm': 0.21.5
+      '@esbuild/linux-arm64': 0.21.5
+      '@esbuild/linux-ia32': 0.21.5
+      '@esbuild/linux-loong64': 0.21.5
+      '@esbuild/linux-mips64el': 0.21.5
+      '@esbuild/linux-ppc64': 0.21.5
+      '@esbuild/linux-riscv64': 0.21.5
+      '@esbuild/linux-s390x': 0.21.5
+      '@esbuild/linux-x64': 0.21.5
+      '@esbuild/netbsd-x64': 0.21.5
+      '@esbuild/openbsd-x64': 0.21.5
+      '@esbuild/sunos-x64': 0.21.5
+      '@esbuild/win32-arm64': 0.21.5
+      '@esbuild/win32-ia32': 0.21.5
+      '@esbuild/win32-x64': 0.21.5
 
   estree-walker@3.0.3:
     dependencies:
@@ -1095,7 +1808,7 @@ snapshots:
 
   undici-types@6.21.0: {}
 
-  vite@8.3.0(@types/node@22.20.4):
+  vite@8.3.0(@types/node@22.20.4)(esbuild@0.21.5):
     dependencies:
       lightningcss: 1.33.0
       picomatch: 4.0.7
@@ -1104,6 +1817,7 @@ snapshots:
       tinyglobby: 0.2.17
     optionalDependencies:
       '@types/node': 22.20.4
+      esbuild: 0.21.5
       fsevents: 2.3.3
 
   vitest@4.1.11(@types/node@22.20.4)(vite@8.3.0(@types/node@22.20.4)):
@@ -1126,7 +1840,7 @@ snapshots:
       tinyexec: 1.3.1
       tinyglobby: 0.2.17
       tinyrainbow: 3.1.1
-      vite: 8.3.0(@types/node@22.20.4)
+      vite: 8.3.0(@types/node@22.20.4)(esbuild@0.21.5)
       why-is-node-running: 2.3.0
     optionalDependencies:
       '@types/node': 22.20.4

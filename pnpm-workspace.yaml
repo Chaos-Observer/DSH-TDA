@@ -2,3 +2,5 @@ packages:
   - packages/*
   - plugins/*
   - harness/*
+allowBuilds:
+  esbuild: true
