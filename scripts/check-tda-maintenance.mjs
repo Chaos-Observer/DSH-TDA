@@ -1,0 +1,40 @@
+import assert from 'node:assert/strict'
+import {mkdtemp,readFile,writeFile,mkdir} from 'node:fs/promises'
+import {tmpdir} from 'node:os'
+import {join} from 'node:path'
+import {execFileSync} from 'node:child_process'
+import {workspaceCopy} from './tda-workspace-copy.mjs'
+import {reviewWorktree} from './tda-review-worktree.mjs'
+const root=await mkdtemp(join(tmpdir(),'tda-maintenance-'))
+const dir=join(root,'state'),copy=join(root,'copy'),out=join(root,'restored')
+await mkdir(join(dir,'tasks'),{recursive:true})
+await writeFile(join(dir,'tasks','example.json'),'{"v":1}')
+assert.equal((await workspaceCopy('backup',dir,copy)).verified,1)
+await workspaceCopy('verify',copy)
+await workspaceCopy('restore',copy,out)
+assert.equal(await readFile(join(out,'tasks','example.json'),'utf8'),'{"v":1}')
+await assert.rejects(workspaceCopy('restore',copy,out))
+await writeFile(join(copy,'data','tasks','example.json'),'changed')
+await assert.rejects(workspaceCopy('verify',copy))
+await assert.rejects(workspaceCopy('restore',copy,join(root,'bad')))
+console.log('PASS offline backup, independent restoration, overwrite and mismatch rejected')
+const repo=join(root,'test-repo')
+await mkdir(repo)
+const git=(...args)=>execFileSync('git',args,{cwd:repo,windowsHide:true,stdio:'pipe'})
+git('init','--quiet')
+await writeFile(join(repo,'source.js'),'const v=1;')
+git('add','source.js')
+git('-c','user.name=TDA Test','-c','user.email=test@example.invalid','-c','commit.gpgSign=false','commit','-m','isolated test fixture')
+const review=join(root,'review.json')
+const store=files=>writeFile(review,JSON.stringify({version:1,files}))
+await store([{path:'../unexpected.js',before:null,after:'bad'}])
+await assert.rejects(reviewWorktree(repo,review))
+await store([{path:'source.js',before:'outdated',after:'bad'}])
+await assert.rejects(reviewWorktree(repo,review))
+await store([{path:'source.js',before:'const v=1;',after:'const v=2;'},{path:'new/file.js',before:null,after:'ok'}])
+const {target}=await reviewWorktree(repo,review)
+assert.equal(await readFile(join(target,'source.js'),'utf8'),'const v=2;')
+assert.equal(await readFile(join(target,'new/file.js'),'utf8'),'ok')
+assert.equal(await readFile(join(repo,'source.js'),'utf8'),'const v=1;')
+assert.equal(git('status','--porcelain').length,0)
+console.log('PASS isolated worktree, existing and new files, rejected outdated originals, main checkout untouched')
