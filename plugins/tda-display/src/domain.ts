@@ -52,10 +52,18 @@ export interface AuditDigestItem {
 }
 
 /** 三视图合一快照（每次请求实时聚合，无缓存）。 */
+export interface InboxSummary {
+  readonly id: string;
+  readonly sessionId: string;
+  readonly createdAt: number;
+}
+
 export interface StatusSnapshot {
+  readonly inbox?: readonly InboxSummary[];
   readonly at: number;
   /** 树谱视图数据源 = T4.3 treeView 原样透传（J3 视图①）。 */
   readonly spectrum: unknown;
+  readonly panorama: readonly DisplayTaskItem[];
   readonly overview: {
     readonly focusGoal?: GoalSummary | undefined;
     readonly goals: readonly GoalSummary[];
@@ -95,6 +103,11 @@ export interface DisplayGoalSeam {
 
 /** 任务只读面（taskPool.list 投影；证据回链与提议态供计数/报告）。 */
 export interface DisplayTaskItem {
+  readonly subject?: string | undefined;
+  readonly parentTaskId?: string | undefined;
+  readonly blockedBy?: readonly string[] | undefined;
+  readonly blockedReason?: string | undefined;
+  readonly ownerId?: string | undefined;
   readonly id: string;
   readonly goalId: string;
   readonly phase: string;
@@ -143,6 +156,7 @@ export interface DisplayTimelineSeam {
 }
 
 export interface DisplayDeps {
+  readonly inbox?: () => readonly InboxSummary[];
   readonly goal: DisplayGoalSeam;
   readonly taskPool: DisplayTaskSeam;
   readonly graph: DisplayGraphSeam;

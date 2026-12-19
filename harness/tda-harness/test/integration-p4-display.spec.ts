@@ -69,10 +69,12 @@ describe('T4.4 P4 集成门：状态台（功能界面）', () => {
       // 快照与真运行时一致（不变量 6）
       const snapResponse = await fetch(`${url}/api/snapshot`);
       const snap = (await snapResponse.json()) as {
+        panorama: { subject: string; goalId: string }[];
         overview: { goals: { objective: string; taskCount: number }[]; tasks: { ready: number } };
         approvals: unknown[];
         degraded: string[];
       };
+      expect(snap.panorama).toMatchObject([{ subject: '解析帧定界', goalId: goal.id }]);
       expect(snap.overview.goals).toHaveLength(1);
       expect(snap.overview.goals[0]?.taskCount).toBe(1);
       expect(snap.overview.tasks.ready).toBe(1);

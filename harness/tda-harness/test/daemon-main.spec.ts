@@ -99,7 +99,7 @@ describe('daemon 驱动入口（main.ts --once）', () => {
       const base = url.endsWith('/') ? url : url + '/';
       const page = await fetch(base);
       expect(page.status).toBe(200);
-      expect(await page.text()).toContain('TDA 状态台');
+      expect(await page.text()).toContain('TDA · 任务全景');
 
       const snapshot = await fetch(base + 'api/snapshot');
       expect(snapshot.status).toBe(200);

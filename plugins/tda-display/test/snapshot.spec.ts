@@ -130,3 +130,26 @@ describe('T4.4 报告产物（J7/不变量 7）', () => {
     expect(escapeHtml(`<a href="x" onclick='y'>&`)).toBe('&lt;a href=&quot;x&quot; onclick=&#39;y&#39;&gt;&amp;');
   });
 });
+
+it('全景按实际阶段统计，区分失败与成功，只投影显示字段', async () => {
+  const base = {
+    goalId: 'g', phase: 'active', stage: 'executing', proposalPending: false,
+    updatedAt: NOW, evidence: ['entry-9'], subject: '验证清单', token: 'never-expose',
+  };
+  const rig = await setup({ tasks: [
+    { ...base, id: 'a' },
+    { ...base, id: 'b', phase: 'complete', outcome: 'failed' },
+    { ...base, id: 'c', goalId: 'other', phase: 'complete', outcome: 'success' },
+  ] });
+  try {
+    const snap = rig.handle.service.snapshot({ goalId: 'g' });
+    expect(snap.overview.tasks.executing).toBe(1);
+    expect(snap.panorama).toMatchObject([
+      { id: 'a', subject: '验证清单', evidence: ['entry-9'] },
+      { id: 'b', outcome: 'failed' },
+    ]);
+    expect(JSON.stringify(snap.panorama)).not.toContain('never-expose');
+  } finally {
+    await rig.dispose();
+  }
+});

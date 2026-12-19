@@ -1660,6 +1660,7 @@ export async function assembleRuntime(options: AssembleRuntimeOptions): Promise<
 
   // ── P4（T4.2）：需求对接（原文零入域 + 服务端生成问题 + 审批后代建目标树） ──
   const intake: TdaIntakeHandle = await tdaIntakePlugin.apply({
+    taskGoalId: (taskId) => taskPool.get(asTaskId(taskId))?.goalId,
     storage,
     invariants,
     session: host,
@@ -1715,10 +1716,10 @@ export async function assembleRuntime(options: AssembleRuntimeOptions): Promise<
     },
     timeline: {
       // J2：原文唯一载体=T0.3 user-original chunk（PIPE 单漏斗，经唯一写入口 append）
-      appendUserOriginal: (content) =>
+      appendUserOriginal: (content, sessionId) =>
         timeline.service
           .append(
-            { sessionId: String(scheduler), actor: 'human', at: clock() },
+            { sessionId: sessionId ?? String(scheduler), actor: 'human', at: clock() },
             {
               content,
               chunkType: 'fact',
@@ -1755,6 +1756,11 @@ export async function assembleRuntime(options: AssembleRuntimeOptions): Promise<
       return ratio > 0.85 ? 'converge' : ratio > 0.6 ? 'watch' : 'normal';
     };
     display = await tdaDisplayPlugin.apply({
+      inbox: () => intake.service.inbox().map(draft => ({
+        id: draft.id,
+        sessionId: draft.source!.sessionId,
+        createdAt: draft.createdAt,
+      })),
       goal: {
         list: () =>
           requireGoal().service.tree().map((goal) => ({
@@ -1773,6 +1779,11 @@ export async function assembleRuntime(options: AssembleRuntimeOptions): Promise<
             .map((node) => ({
               id: String(node.id),
               goalId: String(node.goalId),
+              subject: node.subject,
+              parentTaskId: node.parentTaskId,
+              blockedBy: node.blockedBy,
+              blockedReason: node.blockedReason?.message,
+              ownerId: node.ownerId,
               phase: node.phase,
               stage: node.stage,
               proposalPending: node.proposal?.status === 'pending_approval',

@@ -13,6 +13,7 @@ import {
   type AuditDigestItem,
   type DisplayDeps,
   type DisplayScope,
+  type DisplayTaskItem,
   type GoalSummary,
   type StatusDisplayService,
   type StatusReport,
@@ -35,102 +36,10 @@ const truncate = (text: string, max: number): string => (text.length <= max ? te
 
 /** loopback host 白名单（不变量 2：禁 0.0.0.0/公网 IP，fail-loud）。 */
 const LOOPBACK_HOSTS = new Set(['127.0.0.1', 'localhost', '::1']);
+/** DSH's custom renderer origin. Keep local snapshot data unavailable to arbitrary web origins. */
+const DSH_APP_ORIGIN = 'dsh-app://app';
 
-/** 单页应用（J5 内联 HTML/JS，零构建零 CDN；**页面静态零动态数据**——数据全走
- *  /api/snapshot + DOM textContent 构建，注入面在浏览器侧天然关闭）。 */
-const PAGE_HTML = `<!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8">
-<title>TDA 状态台</title>
-<style>
- body{font-family:system-ui,sans-serif;margin:0;background:#f6f7f9;color:#1c1e21}
- nav{display:flex;gap:4px;padding:10px 16px;background:#fff;border-bottom:1px solid #ddd}
- nav button{border:1px solid #ccc;background:#fff;padding:6px 14px;border-radius:6px;cursor:pointer}
- nav button.active{background:#1c64f2;color:#fff;border-color:#1c64f2}
- main{padding:16px;max-width:1100px;margin:0 auto}
- table{border-collapse:collapse;width:100%;background:#fff}
- td,th{border:1px solid #e2e4e8;padding:6px 10px;text-align:left;font-size:13px}
- .badge{display:inline-block;padding:1px 8px;border-radius:10px;font-size:12px;background:#e8ebf0;margin-right:4px}
- .alt{color:#8a6d3b;font-size:12px}
- .meta{color:#667;font-size:12px;margin:6px 0}
- ul.tree{list-style:none;padding-left:0}
- ul.tree ul{list-style:none;padding-left:22px;border-left:1px dashed #c9cdd4}
-</style></head><body>
-<nav>
- <button data-v="spectrum" class="active">树谱</button>
- <button data-v="overview">状态总览</button>
- <button data-v="approvals">审批与审计</button>
- <span class="meta" id="meta"></span>
-</nav>
-<main id="view"></main>
-<script>
-'use strict';
-const $=document.getElementById('view');
-const el=(tag,text)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;return n;};
-const badge=(t)=>{const s=el('span',t);s.className='badge';return s;};
-let current='spectrum', timer=null;
-async function load(){try{const r=await fetch('/api/snapshot');if(!r.ok)return;render(await r.json());}catch(e){/* 拉取失败下轮重试 */}}
-function tree(node,depth){const li=el('li');
- li.appendChild(badge(node.kind==='goal'?'目标':'任务'));
- li.appendChild(el('strong',node.label));li.appendChild(badge(node.stagePath?node.stagePath.join('/'):''));
- li.appendChild(badge('区域 '+node.zone));
- if(node.altOf)li.appendChild(el('span',' ⇢ 预案备选 '+node.altOf)).className='alt';
- const kids=node.children||[];if(kids.length){const ul=el('ul');kids.forEach(k=>ul.appendChild(tree(k,depth+1)));li.appendChild(ul);}
- return li;}
-function render(s){
- document.getElementById('meta').textContent='at '+new Date(s.at).toLocaleTimeString()+(s.degraded.length?'（降级:'+s.degraded.join(',')+'）':'');
- $.replaceChildren();
- if(current==='spectrum'){
-  const h=el('h2','树谱');$.appendChild(h);
-  const ul=el('ul');ul.className='tree';
-  // 由 goals/tasks/edges 重建层级（T4.3 treeView 投影）
-  const goalNodes=s.spectrum.goals||[],taskNodes=s.spectrum.tasks||[],edges=s.spectrum.edges||[];
-  const tasksOf=(gid)=>taskNodes.filter(t=>edges.some(e=>e.kind==='parent'&&e.from===gid&&e.to===t.id)||t.rootGoalId===gid);
-  const childGoals=(gid)=>goalNodes.filter(g=>edges.some(e=>e.kind==='parent'&&e.from===gid&&e.to===g.id));
-  const taskAlt=(tid)=>{const e=edges.find(x=>x.kind==='alternativeOf'&&x.from===tid);return e?e.to:undefined;};
-  const goalNode=(g,depth)=>{const li=el('li');
-   li.appendChild(badge('目标'));li.appendChild(el('strong',g.label));li.appendChild(badge(g.stagePath?g.stagePath.join('/'):''));li.appendChild(badge('区域 '+g.zone));
-   if(g.id===(s.spectrum.focusGoalId||''))li.appendChild(badge('焦点'));
-   const ul=el('ul');
-   childGoals(g.id).forEach(c=>ul.appendChild(goalNode(c,depth+1)));
-   tasksOf(g.id).forEach(t=>{const li2=el('li');li2.appendChild(badge('任务'));li2.appendChild(el('span',t.label));li2.appendChild(badge(t.stagePath?t.stagePath.join('/'):''));li2.appendChild(badge('区域 '+t.zone));
-    const alt=taskAlt(t.id);if(alt)li2.appendChild(el('span',' ⇢ 预案备选 '+alt)).className='alt';
-    ul.appendChild(li2);});
-   if(ul.children.length)li.appendChild(ul);
-   return li;};
-  const roots=goalNodes.filter(g=>!edges.some(e=>e.kind==='parent'&&e.to===g.id));
-  roots.forEach(g=>ul.appendChild(goalNode(g,0)));
-  if(s.spectrum.truncated)$.appendChild(el('p','⚠ 容量帽截断视图（T4.3 J7）'));
-  $.appendChild(ul);
- }else if(current==='overview'){
-  const h=el('h2','状态总览');$.appendChild(h);
-  const o=s.overview;
-  const t=el('p');t.appendChild(el('strong','任务：'));
-  ['ready','executing','awaitingApproval','verifying','blocked','completedToday'].forEach(k=>t.appendChild(badge(k+' '+o.tasks[k])));
-  $.appendChild(t);
-  if(o.drift)$.appendChild(el('p','漂移：'+o.drift.band+'　趋势：['+o.drift.trend.join(', ')+']'));
-  if(o.attention)$.appendChild(el('p','注意力：'+o.attention.consumedUnits+'/'+o.attention.quotaUnits+'（'+o.attention.zone+'），待决 '+o.attention.pendingCount));
-  const tab=el('table');const tr=el('tr');['目标','阶段','区域','任务','完成'].forEach(x=>tr.appendChild(el('th',x)));tab.appendChild(tr);
-  o.goals.forEach(g=>{const r=el('tr');[g.objective,g.phase+' / '+g.stage,g.zone,String(g.taskCount),String(g.completedCount)].forEach(x=>r.appendChild(el('td',x)));tab.appendChild(r);});
-  $.appendChild(tab);
- }else{
-  const h=el('h2','审批与审计');$.appendChild(h);
-  $.appendChild(el('h3','待你决断（'+s.approvals.length+'）——动作仍走 DSH User Approval，本页只呈现'));
-  const tab=el('table');const tr=el('tr');['ID','类型','风险','主题','摘要','理由'].forEach(x=>tr.appendChild(el('th',x)));tab.appendChild(tr);
-  s.approvals.forEach(a=>{const r=el('tr');[a.approvalId,a.kind,a.riskLevel,a.subject,a.summary,(a.riskReasons||[]).join('；')].forEach(x=>r.appendChild(el('td',x)));tab.appendChild(r);});
-  $.appendChild(tab);
-  $.appendChild(el('h3','最近决策链'));
-  const ul=el('ul');
-  s.audit.recentDecisions.forEach(d=>ul.appendChild(el('li',new Date(d.at).toLocaleTimeString()+'　'+d.kind+(d.approvalId?'　'+d.approvalId:''))));
-  $.appendChild(ul);
- }
-}
-document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{
- document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));b.classList.add('active');
- current=b.dataset.v;load();}));
-timer=setInterval(load,2000);load();
-</script></body></html>`;
-
-// ── 服务实现 ────────────────────────────────────────────────────────────
+import { PAGE_HTML } from './page.ts';
 
 export function createDisplayService(deps: DisplayDeps): StatusDisplayService {
   const clock = deps.now ?? ((): number => Date.now());
@@ -169,15 +78,7 @@ export function createDisplayService(deps: DisplayDeps): StatusDisplayService {
     } catch {
       degraded.push('goal');
     }
-    let taskItems: readonly {
-      id: string;
-      goalId: string;
-      phase: string;
-      stage: string;
-      proposalPending: boolean;
-      outcome?: string | undefined;
-      updatedAt: number;
-    }[] = [];
+    let taskItems: readonly DisplayTaskItem[] = [];
     try {
       taskItems = deps.taskPool.list();
     } catch {
@@ -202,7 +103,7 @@ export function createDisplayService(deps: DisplayDeps): StatusDisplayService {
     todayStart.setHours(0, 0, 0, 0);
     const counts: TaskCounts = {
       ready: taskItems.filter((task) => task.phase === 'active' && task.stage === 'planning' && !task.proposalPending).length,
-      executing: taskItems.filter((task) => task.phase === 'executing').length,
+      executing: taskItems.filter((task) => task.phase === 'active' && task.stage === 'executing' && !task.proposalPending).length,
       awaitingApproval: taskItems.filter((task) => task.proposalPending).length,
       verifying: taskItems.filter((task) => task.phase === 'active' && task.stage === 'verifying').length,
       blocked: taskItems.filter((task) => task.phase === 'blocked').length,
@@ -269,11 +170,32 @@ export function createDisplayService(deps: DisplayDeps): StatusDisplayService {
       },
     );
 
+    const inbox = tryRead(
+      () => deps.inbox?.().map(({ id, sessionId, createdAt }) => ({ id, sessionId, createdAt })),
+      () => { degraded.push('inbox'); return undefined; },
+    );
     const focusGoal = goals.find((goal) => goal.focus);
 
     return {
       at,
+      ...(inbox ? { inbox } : {}),
       spectrum,
+      // Only project display fields. Never spread task objects into the HTTP snapshot.
+      panorama: taskItems.filter(t => scope?.goalId === undefined || t.goalId === scope.goalId).map(t => ({
+        id: t.id,
+        goalId: t.goalId,
+        subject: truncate(t.subject ?? t.id, OBJECTIVE_MAX_CHARS),
+        phase: t.phase,
+        stage: t.stage,
+        proposalPending: t.proposalPending,
+        outcome: t.outcome,
+        parentTaskId: t.parentTaskId,
+        ownerId: t.ownerId,
+        blockedBy: [...(t.blockedBy ?? [])],
+        blockedReason: t.blockedReason && truncate(t.blockedReason, 240),
+        evidence: t.evidence.map(ref => truncate(ref, 160)),
+        updatedAt: t.updatedAt,
+      })),
       overview: {
         ...(focusGoal !== undefined ? { focusGoal } : {}),
         goals,
@@ -365,14 +287,16 @@ export function createDisplayService(deps: DisplayDeps): StatusDisplayService {
     const handler = (request: http.IncomingMessage, response: http.ServerResponse): void => {
       try {
         const url = new URL(request.url ?? '/', `http://${host}`);
+        const origin = request.headers.origin;
+        const corsHeaders = origin === DSH_APP_ORIGIN ? { 'Access-Control-Allow-Origin': DSH_APP_ORIGIN, Vary: 'Origin' } : {};
         // 不变量 3：方法白名单（非 GET 一律 405，禁写路由）
         if (request.method !== 'GET') {
-          response.writeHead(405, { Allow: 'GET', 'Cache-Control': 'no-store' }).end();
+          response.writeHead(405, { Allow: 'GET', 'Cache-Control': 'no-store', ...corsHeaders }).end();
           return;
         }
         const json = (body: unknown, status = 200): void => {
           response
-            .writeHead(status, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' })
+            .writeHead(status, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', ...corsHeaders })
             .end(JSON.stringify(body));
         };
         switch (url.pathname) {
@@ -393,17 +317,17 @@ export function createDisplayService(deps: DisplayDeps): StatusDisplayService {
               })
               .catch(() => {
                 // J9 fail-open：聚合失败返回 500 但服务存活
-                response.writeHead(500, { 'Cache-Control': 'no-store' }).end();
+                response.writeHead(500, { 'Cache-Control': 'no-store', ...corsHeaders }).end();
               });
             return;
           case '/api/export/dot':
             response
-              .writeHead(200, { 'Content-Type': 'text/vnd.graphviz; charset=utf-8', 'Cache-Control': 'no-store' })
+              .writeHead(200, { 'Content-Type': 'text/vnd.graphviz; charset=utf-8', 'Cache-Control': 'no-store', ...corsHeaders })
               .end(deps.graph.export('dot'));
             return;
           case '/api/export/json':
             response
-              .writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' })
+              .writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', ...corsHeaders })
               .end(deps.graph.export('json'));
             return;
           case '/api/health':
@@ -411,7 +335,7 @@ export function createDisplayService(deps: DisplayDeps): StatusDisplayService {
             return;
           default:
             // 路由表白名单外一律 404
-            response.writeHead(404, { 'Cache-Control': 'no-store' }).end();
+            response.writeHead(404, { 'Cache-Control': 'no-store', ...corsHeaders }).end();
             return;
         }
       } catch {
