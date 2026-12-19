@@ -13,6 +13,7 @@
  *  - 审批桥：宿主在 supervision.approve 后调 `intake.commit`（凭 ResumeTicket）；
  *  - trajectory sources 扩 `intake/change` 族（replayCheck 对账）。
  */
+import type { TdaPlugin } from '@tda/kernel';
 import {
   createAuditIndex,
   createDualWriteReconciler,
@@ -59,6 +60,8 @@ export {
   PROPOSAL_STATUSES,
   QUESTION_FIELDS,
   type IntakeTables,
+  type IntakeSource,
+  type SessionFocus,
   type RequirementDraft,
   type DraftStatus,
   type OpenQuestion,
@@ -103,6 +106,7 @@ export interface TdaPluginContext {
   readonly invariants: TdaInvariantRegistry;
   readonly session: TdaSessionSink;
   readonly goalTree: IntakeGoalSeam;
+  readonly taskGoalId?: (taskId: string) => string | undefined;
   readonly supervision: IntakeSupervisionSeam;
   readonly timeline: IntakeTimelineSeam;
   /** J3：LLM 抽取工序（缺省 ⇒ extract 抛 NO_EXTRACTOR）。 */
@@ -120,10 +124,7 @@ export interface TdaIntakeHandle {
   dispose(): Promise<void>;
 }
 
-export interface TdaIntakePlugin {
-  readonly name: string;
-  apply(ctx: TdaPluginContext): Promise<TdaIntakeHandle>;
-}
+export type TdaIntakePlugin = TdaPlugin<TdaPluginContext, TdaIntakeHandle>;
 
 export const tdaIntakePlugin: TdaIntakePlugin = {
   name: 'tda-intake',
@@ -144,6 +145,7 @@ export const tdaIntakePlugin: TdaIntakePlugin = {
       domain,
       session: ctx.session,
       goalTree: ctx.goalTree,
+      ...(ctx.taskGoalId ? { taskGoalId: ctx.taskGoalId } : {}),
       supervision: ctx.supervision,
       timeline: ctx.timeline,
       ...(ctx.extractor !== undefined ? { extractor: ctx.extractor } : {}),

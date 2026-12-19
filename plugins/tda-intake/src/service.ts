@@ -37,6 +37,10 @@ import {
   INTAKE_PARAMS_BUSINESS_ID,
   INTAKE_PARAMS_KEY,
   IntakeParamsSchema,
+  IntakeSourceSchema,
+  SessionFocusSchema,
+  type IntakeSource,
+  type SessionFocus,
   type DraftStatus,
   type GoalTreeProposal,
   type IntakeParams,
@@ -105,7 +109,7 @@ export interface IntakeSupervisionSeam {
 
 /** J2：原文唯一载体=timeline user-original chunk；本 seam 只暴露"登记原文"一个动作。 */
 export interface IntakeTimelineSeam {
-  appendUserOriginal(content: string): Promise<{ entryId: string }>;
+  appendUserOriginal(content: string, sessionId?: string): Promise<{ entryId: string }>;
 }
 
 /** J3：LLM 抽取工序（Sidekick one-shot；原文经 rawEntryId 由适配层取，插件不经手全文）。 */
@@ -145,6 +149,14 @@ export interface DraftFilter {
 }
 
 export interface IntakeService {
+  enqueue(source: IntakeSource, text: string): Promise<RequirementDraft>;
+  inbox(): readonly RequirementDraft[];
+  reviseQueued(id:string,revision:number,source:IntakeSource,text:string):Promise<RequirementDraft | undefined>;
+  beginDesktopGoal(id:string,revision:number,create:()=>Promise<string>):Promise<string|undefined>;
+  linkDesktopGoal(draftId: string, goalId: string): Promise<RequirementDraft>;
+  activateNext(): Promise<RequirementDraft | undefined>;
+  setFocus(sessionId: string, target: { goalId: string; taskId?: string }): Promise<SessionFocus>;
+  focus(sessionId: string): SessionFocus | undefined;
   initialize(): Promise<void>;
   intake(actor: 'human' | 'lead', raw: { text: string }): Promise<RequirementDraft>;
   extract(draftId: string): Promise<RequirementDraft>;
@@ -170,6 +182,7 @@ export interface IntakeDeps {
   readonly domain: TdaDomain<IntakeTables>;
   readonly session: TdaSessionSink;
   readonly goalTree: IntakeGoalSeam;
+  readonly taskGoalId?: (taskId: string) => string | undefined;
   readonly supervision: IntakeSupervisionSeam;
   readonly timeline: IntakeTimelineSeam;
   /** J3：LLM 抽取工序（缺省 ⇒ extract 抛 NO_EXTRACTOR）。 */
@@ -422,6 +435,43 @@ export function createIntakeService(deps: IntakeDeps): IntakeService {
     });
   };
 
+  const createDraft = async (
+    text: string,
+    source?: IntakeSource,
+    supersededTarget?: RequirementDraft,
+  ): Promise<RequirementDraft> => {
+    if (!text.trim()) throw new TdaError('EMPTY_REQUIREMENT', '需求不能为空');
+    const { entryId } = await deps.timeline.appendUserOriginal(text, source?.sessionId);
+    const seed: QuestionSeedInput = { objective: '', completionCriteria: [], constraints: [] };
+    const draft: RequirementDraft = {
+      id: asDraftId(allocateId(draftsTable(), 'req')),
+      revision: 0,
+      status: source ? 'queued' : 'drafting',
+      rawEntryId: entryId,
+      ...(source ? { source } : {}),
+      objective: '',
+      completionCriteria: [],
+      constraints: [],
+      openQuestions: source ? [] : [...deriveQuestionsFromSeed(seed)],
+      clarificationRounds: 0,
+      extraction: { provider: 'pending', model: 'pending', schemaHash: 'pending', at: clock() },
+      ...(supersededTarget !== undefined ? { supersedes: supersededTarget.id } : {}),
+      createdAt: clock(),
+      updatedAt: clock(),
+    };
+    await commit(draft.id, draftPayload(draft), async () => {
+      await putDraft(draft);
+    });
+    return draft;
+  };
+
+  const pending = () => tableRecords(draftsTable())
+    .filter(draft => draft.status === 'queued')
+    .sort((a, b) => a.createdAt - b.createdAt || a.id.localeCompare(b.id, 'en', { numeric: true }));
+
+  const focusTable = () => deps.domain.table('intake_focus');
+  const focusKey = (sessionId: string) => 'focus-' + encodeURIComponent(sessionId.trim());
+
   const mustDraft = (draftId: string): RequirementDraft => {
     const draft = draftsTable().get(draftId);
     if (draft === undefined) throw new TdaError('DRAFT_NOT_FOUND', `需求草稿不存在：${draftId}`);
@@ -515,6 +565,104 @@ export function createIntakeService(deps: IntakeDeps): IntakeService {
       });
     },
 
+    async enqueue(input, text) {
+      const source = IntakeSourceSchema.parse(input);
+      return withLock(async () => {
+        const existing = tableRecords(draftsTable()).find(({ source: origin,priorMessageIds }) =>
+          origin?.sessionId === source.sessionId && (origin.messageId === source.messageId || priorMessageIds?.includes(source.messageId)) &&
+          origin.segment === source.segment);
+        return existing ?? createDraft(text, source);
+      });
+    },
+
+    inbox: pending,
+
+    async reviseQueued(id,revision,input,text) {
+      const source=IntakeSourceSchema.parse(input);
+      return withLock(async()=>{
+        const current=draftsTable().get(id);
+        if(!current?.source||current.status!=='queued'||current.preparingGoalId||
+          current.source.sessionId!==source.sessionId||!current.source.messageId.startsWith('tda-plan-')||
+          !source.messageId.startsWith('tda-plan-')||!text.trim())return;
+        if(current.source.messageId===source.messageId)return current;
+        if(current.revision!==revision || current.source.segment!==source.segment)return;
+        const conflict=tableRecords(draftsTable()).some(other=>
+          other.id!==id && other.source?.sessionId===source.sessionId && other.source.segment===source.segment &&
+          (other.source.messageId===source.messageId || other.priorMessageIds?.includes(source.messageId)));
+        if(conflict)return;
+        const {entryId}=await deps.timeline.appendUserOriginal(text,source.sessionId);
+        return commitDraft(current,d=>({...d,source,rawEntryId:entryId,updatedAt:clock(),
+          priorMessageIds:[...(current.priorMessageIds??[]),current.source!.messageId],priorEntries:[...(current.priorEntries??[]),current.rawEntryId]}));
+      });
+    },
+    async beginDesktopGoal(id,revision,create) {
+      return withLock(async()=>{
+        const d=draftsTable().get(id);
+        if(!d?.source||d.status!=='queued'||d.revision!==revision||d.preparingGoalId)return;
+        const preparingGoalId=await create();
+        await commitDraft(d,current=>({...current,preparingGoalId,updatedAt:clock()}));
+        return preparingGoalId;
+      });
+    },
+    async linkDesktopGoal(draftId, goalId) {
+      return withLock(async () => {
+        const current = mustDraft(draftId);
+        if (current.desktopGoalId === goalId) return current;
+        if (!current.source || current.status !== 'queued' || (current.preparingGoalId && current.preparingGoalId!==goalId) || !deps.goalTree.get(goalId)) {
+          throw new TdaError('DRAFT_NOT_READY', '需求已处理或目标不可用。');
+        }
+        const now = clock();
+        return commitDraft(current, draft => ({ ...draft, status: 'superseded', desktopGoalId: goalId, settledAt: now, updatedAt: now }));
+      });
+    },
+
+    async activateNext() {
+      return withLock(async () => {
+        if (tableRecords(draftsTable()).some(d => DRAFT_ACTIVE_STATUSES.some(state => state === d.status))) {
+          return undefined;
+        }
+        const next = pending()[0];
+        if (!next) return undefined;
+        return commitDraft(next, draft => ({
+          ...draft,
+          status: 'drafting',
+          updatedAt: clock(),
+          openQuestions: [...deriveQuestionsFromSeed(draft)],
+        }));
+      });
+    },
+
+    async setFocus(sessionId, { goalId, taskId }) {
+      return withLock(async () => {
+        if (!deps.goalTree.get(goalId)) throw new TdaError('GOAL_NOT_FOUND', '当前工作区没有此目标');
+        if (taskId !== undefined && deps.taskGoalId?.(taskId) !== goalId) {
+          throw new TdaError('TASK_GOAL_MISMATCH', '当前目标中没有此任务');
+        }
+        const key = focusKey(sessionId);
+        const previous = focusTable().get(key);
+        if (previous?.goalId === goalId && previous.taskId === taskId) return previous;
+        const focus = SessionFocusSchema.parse({
+          sessionId, goalId, ...(taskId !== undefined ? { taskId } : {}),
+          revision: (previous?.revision ?? -1) + 1, updatedAt: clock(),
+        });
+        await commit(key, {
+          sessionId: focus.sessionId,
+          goalId,
+          ...(taskId !== undefined ? { taskId } : {}),
+          revision: focus.revision,
+          updatedAt: focus.updatedAt,
+        }, async () => { await focusTable().put(key, focus); });
+        return focus;
+      });
+    },
+
+    focus(sessionId) {
+      const focus = focusTable().get(focusKey(sessionId));
+      if (!focus || !deps.goalTree.get(focus.goalId)) return undefined;
+      if (focus.taskId && deps.taskGoalId?.(focus.taskId) !== focus.goalId) return undefined;
+      return focus;
+    },
+
     async intake(actor, raw) {
       return withLock(async () => {
         void actor;
@@ -531,29 +679,9 @@ export function createIntakeService(deps: IntakeDeps): IntakeService {
           );
         }
         const supersededTarget = all
-          .filter((draft) => draft.status === 'committed')
+          .filter((draft) => draft.status === 'committed' && !draft.source)
           .sort((left, right) => right.updatedAt - left.updatedAt)[0];
-        // J2：原文唯一载体=timeline user-original chunk（域内只存引用）
-        const { entryId } = await deps.timeline.appendUserOriginal(raw.text);
-        const seed: QuestionSeedInput = { objective: '', completionCriteria: [], constraints: [] };
-        const draft: RequirementDraft = {
-          id: asDraftId(allocateId(draftsTable(), 'req')),
-          revision: 0,
-          status: 'drafting',
-          rawEntryId: entryId,
-          objective: '',
-          completionCriteria: [],
-          constraints: [],
-          openQuestions: [...deriveQuestionsFromSeed(seed)],
-          clarificationRounds: 0,
-          extraction: { provider: 'pending', model: 'pending', schemaHash: 'pending', at: clock() },
-          ...(supersededTarget !== undefined ? { supersedes: supersededTarget.id } : {}),
-          createdAt: clock(),
-          updatedAt: clock(),
-        };
-        await commit(draft.id, draftPayload(draft), async () => {
-          await putDraft(draft);
-        });
+        const draft = await createDraft(raw.text, undefined, supersededTarget);
         // supersede 链指针回写（旧 committed → superseded；已建目标不动，J7）
         if (supersededTarget !== undefined) {
           await commitDraft(supersededTarget, (previous) => ({

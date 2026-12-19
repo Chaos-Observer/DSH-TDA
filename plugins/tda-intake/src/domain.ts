@@ -1,11 +1,12 @@
 /**
  * tda-intake 域定义（T4.2 §3.3 存储落点）。
  *
- * 三表，**全部权威**（`invalidRecords: 'reject'`）：
+ * 四表，**全部权威**（`invalidRecords: 'reject'`）：
  *  - `intake_drafts`：RequirementDraft 全快照（CAS revision+1）。需求草稿是审计
  *    事实——"这个草稿是谁用什么产生的"（ExtractionMeta 随记录落盘，J9）；
  *  - `intake_proposals`：GoalTreeProposal 全快照。目标树提议+确定性校验报告
  *    （J4：LLM 分解是建议，校验门是权威）；
+ *  - `intake_focus`：各会话的目标或任务指针，不改变任务 owner。
  *  - `intake_params`：策略权威（澄清轮帽/答案截断阈值/审批定级/schemaVersion）。
  *
  * **原文零入域**（J2/不变量 1）：draft/proposal 只存 `rawEntryId` 引用——原始需求
@@ -25,6 +26,7 @@ export const INTAKE_PARAMS_BUSINESS_ID = 'params';
 
 /** 草稿状态机（T4.2 §2）。 */
 export const DRAFT_STATUSES = [
+  'queued',
   'drafting',
   'ready',
   'proposed',
@@ -84,6 +86,22 @@ export const BudgetHintSchema = z.object({
 });
 export type BudgetHint = z.infer<typeof BudgetHintSchema>;
 
+export const IntakeSourceSchema = z.object({
+  sessionId: z.string().trim().min(1),
+  messageId: z.string().trim().min(1),
+  segment: z.number().int().nonnegative(),
+});
+export type IntakeSource = z.infer<typeof IntakeSourceSchema>;
+
+export const SessionFocusSchema = z.object({
+  sessionId: z.string().trim().min(1),
+  goalId: z.string().min(1),
+  taskId: z.string().min(1).optional(),
+  revision: z.number().int().nonnegative(),
+  updatedAt: z.number(),
+});
+export type SessionFocus = z.infer<typeof SessionFocusSchema>;
+
 export const RequirementDraftSchema = z
   .object({
     id: z.string().transform(asDraftId),
@@ -91,6 +109,7 @@ export const RequirementDraftSchema = z
     status: z.enum(DRAFT_STATUSES),
     /** 原文 timeline chunk（user-original）；域内禁存全文（不变量 1）。 */
     rawEntryId: z.string(),
+    source: IntakeSourceSchema.optional(),
     /** 一句话目标陈述。 */
     objective: z.string(),
     /** ≥1 方可 ready。 */
@@ -104,6 +123,10 @@ export const RequirementDraftSchema = z
     extraction: LlmMetaSchema,
     /** 需求变更链（J7：只登记指针，已建目标不动）。 */
     supersedes: z.string().optional(),
+    desktopGoalId: z.string().optional(),
+    preparingGoalId: z.string().optional(),
+    priorEntries: z.array(z.string()).optional(),
+    priorMessageIds: z.array(z.string()).optional(),
     proposalId: z.string().optional(),
     createdAt: z.number(),
     updatedAt: z.number(),
@@ -119,10 +142,13 @@ export const RequirementDraftSchema = z
     if (draft.status === 'committed' && draft.proposalId === undefined) {
       issue('committed 草稿必携 proposalId（代建溯源）');
     }
+    if (draft.status === 'queued' && (!draft.source || draft.openQuestions.length || draft.proposalId)) {
+      issue('排队需求必须有来源且尚未进入澄清或提议');
+    }
     if (draft.status === 'drafting' && draft.openQuestions.length === 0) {
       issue('drafting 态必携 openQuestions（空则应为 ready——由 deriveQuestions 判定，禁手工造空）');
     }
-    if (draft.status !== 'drafting' && draft.status !== 'superseded') {
+    if (draft.status !== 'queued' && draft.status !== 'drafting' && draft.status !== 'superseded') {
       // 非 drafting 态不允许存留 blocking 未答问题（ready 判定纪律）
       const openBlocking = draft.openQuestions.filter((question) => question.blocking && question.answer === undefined);
       if (openBlocking.length > 0) {
@@ -225,6 +251,7 @@ export const DEFAULT_INTAKE_PARAMS: IntakeParams = {
 
 export type IntakeTables = {
   intake_drafts: typeof RequirementDraftSchema;
+  intake_focus: typeof SessionFocusSchema;
   intake_proposals: typeof GoalTreeProposalSchema;
   intake_params: typeof IntakeParamsSchema;
 };
@@ -234,6 +261,7 @@ export const intakeDomainSpec = defineTdaDomain({
   version: 1,
   tables: {
     intake_drafts: RequirementDraftSchema,
+    intake_focus: SessionFocusSchema,
     intake_proposals: GoalTreeProposalSchema,
     intake_params: IntakeParamsSchema,
   },

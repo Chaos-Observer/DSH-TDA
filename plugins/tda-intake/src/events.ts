@@ -35,6 +35,7 @@ export function draftPayload(draft: RequirementDraft): JsonObject {
     revision: draft.revision,
     status: draft.status,
     rawEntryId: draft.rawEntryId,
+    ...(draft.source ? { source: { ...draft.source } } : {}),
     objective: draft.objective,
     completionCriteria: [...draft.completionCriteria],
     constraints: [...draft.constraints],
