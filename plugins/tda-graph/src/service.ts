@@ -440,11 +440,12 @@ export function createGraphService(deps: GraphDeps): TaskGraphService {
 
   /** 清空两张派生表（TdaKvTable 无 clear，逐键 delete；重建前必调）。 */
   const clearProjection = async (): Promise<void> => {
-    for (const key of [...nodesTable().keys()]) {
-      await nodesTable().delete(key);
-    }
+    // Keep both endpoints present until the last edge has been removed.
     for (const key of [...edgesTable().keys()]) {
       await edgesTable().delete(key);
+    }
+    for (const key of [...nodesTable().keys()]) {
+      await nodesTable().delete(key);
     }
   };
 
@@ -764,4 +765,3 @@ export function createGraphService(deps: GraphDeps): TaskGraphService {
     },
   };
 }
-

@@ -10,6 +10,7 @@
  * 联动：提交成功后经 bus 分发 `taskPool/change`（goal-state 据此幂等推进目标 stage）；
  * 账本向上汇聚经 goalLookup seam（见 service.ts 顶注的记账路径裁定）。
  */
+import type { TdaPlugin } from '@tda/kernel';
 import {
   asSessionId,
   createAuditIndex,
@@ -34,6 +35,7 @@ import {
   type GoalLookup,
   type TaskPoolService,
 } from './service.ts';
+import { callerFromExec, toDshToolDefinition, type DshToolDefinition } from './dshTools.ts';
 import { registerTaskPoolInvariants } from './loadChecks.ts';
 import { createTaskPoolTools, type TaskToolDefinition } from './tools.ts';
 /**
@@ -162,10 +164,7 @@ export interface TdaTaskPoolHandle {
   dispose(): Promise<void>;
 }
 
-export interface TdaTaskPoolPlugin {
-  readonly name: string;
-  apply(ctx: TdaPluginContext): Promise<TdaTaskPoolHandle>;
-}
+export type TdaTaskPoolPlugin = TdaPlugin<TdaPluginContext, TdaTaskPoolHandle>;
 
 export const tdaTaskPoolPlugin: TdaTaskPoolPlugin = {
   name: 'tda-task-pool',
@@ -215,7 +214,16 @@ export const tdaTaskPoolPlugin: TdaTaskPoolPlugin = {
 // 不依赖宿主服务面；DSH 宿主到位后可把这三槽换成 ctx.storage/ctx.session 注入。
 // **不 import cordis**（保持 strip-only 子进程可加载；ctx 结构化使用）。
 
+interface TaskPoolEntryContext {
+  reflect: { provide(name: string, value: unknown): () => void };
+  inject(names: string[], apply: (ctx: {
+    tools: { register(tool: DshToolDefinition): () => void };
+  }) => void): unknown;
+}
+
 export interface TaskPoolEntryConfig {
+  /** 由 Cordis 注入 tools 后注册；默认仅提供 taskPool 服务。 */
+  readonly exposeTools?: boolean;
   /** 数据目录（必填；json 域文件/sqlite 库落此处）。 */
   readonly dir: string;
   /** 存储介质（缺省 json；sqlite = DSH 兼容布局，库文件 <dir>/tda.db）。 */
@@ -230,13 +238,13 @@ export default {
   provide: 'taskPool',
   reusable: true,
   async apply(
-    ctx: { provide?: (name: string, value: unknown) => void },
+    ctx: TaskPoolEntryContext,
     config: TaskPoolEntryConfig,
   ) {
-    console.log('[tda-task-pool] entry applied（dir=' + config.dir + '，storage=' + (config.storage ?? 'json') + '）');
     if (typeof config?.dir !== 'string' || config.dir === '') {
       throw new TdaError('ENTRY_DIR_REQUIRED', 'tda-task-pool 行 config.dir 必填（数据目录）');
     }
+    console.log('[tda-task-pool] entry applied（dir=' + config.dir + '，storage=' + (config.storage ?? 'json') + '）');
     const backend = config.storage === 'sqlite'
       ? createSqliteBackend(join(config.dir, 'tda.db'))
       : createJsonBackend(config.dir);
@@ -253,11 +261,28 @@ export default {
     };
     const handle = await tdaTaskPoolPlugin.apply({ storage: backend, invariants, session: sink });
     console.log('[tda-task-pool] entry 自检：服务面可用（list=' + handle.service.list().length + '）');
-    // cordis 反射层显式供给（provide 字段仅宿主元数据，本 fork 不自动接管返回值）
-    // 反射层直供（绕开 effect 收集——provide 的 disposer 返回值会被 effect 校验判 Invalid）
-    (ctx as { reflect?: { provide?: (name: string, value: unknown) => () => void } }).reflect?.provide?.('taskPool', handle.service);
-    // 本 fork 的 effect 契约：apply 返回值只能是 undefined 或 disposer——
-    // 服务经 reflect.provide 供给（返回 service 会被 safeCollect 判 Invalid effect）。
-    return undefined;
+    try {
+      ctx.reflect.provide('taskPool', handle.service);
+      if (config.exposeTools === true) {
+        // 由注入作用域持有注册，服务替换或插件卸载时 Cordis 自动撤销。
+        ctx.inject(['tools'], ({ tools }) => {
+          for (const tool of handle.tools) {
+            tools.register(toDshToolDefinition(tool, {
+              resolveCaller(exec) {
+                // 独立批次只接受显式配置的身份。Agent 调用必须使用自身会话。
+                if (exec.agent === undefined && config.sessionId) {
+                  return { actor: 'agent', sessionId: asSessionId(config.sessionId) };
+                }
+                return callerFromExec(exec);
+              },
+            }));
+          }
+        });
+      }
+      return handle.dispose;
+    } catch (error) {
+      await handle.dispose();
+      throw error;
+    }
   },
 };

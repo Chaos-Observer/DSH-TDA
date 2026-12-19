@@ -105,7 +105,15 @@ export interface GoalLookup {
 }
 
 export interface TaskRef {
+  /** 模型工具从调用上下文传入，和版本在同一把锁内核对。 */
+  readonly callerSessionId?: SessionId;
   readonly expectedRevision: Revision;
+}
+
+function assertCallerOwnsClaim(task: TaskNode, ref: TaskRef): void {
+  if (ref.callerSessionId !== undefined && task.ownerId !== undefined && task.ownerId !== ref.callerSessionId) {
+    throw new TdaError('TASK_OWNER_MISMATCH', '任务已由其他会话认领');
+  }
 }
 
 export interface CreateTaskRequest {
@@ -606,7 +614,7 @@ export function createTaskPoolService(deps: TaskPoolDeps): TaskPoolService {
     if (node.proposal !== undefined && node.proposal.status !== 'approved') return false;
     for (const dependency of node.blockedBy) {
       const target = tasks.get(dependency as TaskId);
-      if (target === undefined || target.phase !== 'complete') return false;
+      if (target === undefined || !alive(target) || target.phase !== 'complete' || target.outcome !== 'success') return false;
     }
     return node.budget.zone === 'normal';
   };
@@ -820,6 +828,7 @@ export function createTaskPoolService(deps: TaskPoolDeps): TaskPoolService {
       return withLock(async () => {
         const current = fresh(mustGet(id), ref);
         assertNotTerminal(current);
+        assertCallerOwnsClaim(current, ref);
         if (req.stage !== undefined && current.phase !== 'active') {
           throw new TdaError('STAGE_REQUIRES_ACTIVE', `stage 仅存于 active phase（当前 ${current.phase}）`);
         }
@@ -900,8 +909,8 @@ export function createTaskPoolService(deps: TaskPoolDeps): TaskPoolService {
         }
         for (const dependency of current.blockedBy) {
           const target = tasks.get(dependency as TaskId);
-          if (target === undefined || target.phase !== 'complete') {
-            throw new TdaError('TASK_DEP_UNMET', `任务 ${id} 的执行依赖未完成：${dependency}`);
+          if (target === undefined || !alive(target) || target.phase !== 'complete' || target.outcome !== 'success') {
+            throw new TdaError('TASK_DEP_UNMET', `任务 ${id} 的执行依赖未完成或未通过：${dependency}`);
           }
         }
         assertZoneAllows('claim', current.budget.zone, current.id);
@@ -919,6 +928,7 @@ export function createTaskPoolService(deps: TaskPoolDeps): TaskPoolService {
       return withLock(async () => {
         const current = fresh(mustGet(id), ref);
         assertNotTerminal(current);
+        assertCallerOwnsClaim(current, ref);
         if (current.ownerId === undefined) {
           throw new TdaError('TASK_NOT_OWNED', `任务 ${id} 无 owner，无需释放`);
         }
@@ -994,6 +1004,7 @@ export function createTaskPoolService(deps: TaskPoolDeps): TaskPoolService {
       return withLock(async () => {
         const current = fresh(mustGet(id), ref);
         assertNotTerminal(current);
+        assertCallerOwnsClaim(current, ref);
         assertPhaseTransition(current, 'complete');
         if (current.recurrence !== undefined && openRunOf(id) !== undefined) {
           throw new TdaError(

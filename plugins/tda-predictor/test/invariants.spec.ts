@@ -193,7 +193,7 @@ describe('B. 检查判据逐条（假域喂料）', () => {
       });
       const registry = createTdaInvariantRegistry();
       registerPredictorInvariants(registry, domain);
-      expect(registry.verify('tda-predictor')).rejects.toThrowError(/batchCap|lastSeq/);
+      await expect(registry.verify('tda-predictor')).rejects.toThrowError(/batchCap|lastSeq/);
     }
   });
 

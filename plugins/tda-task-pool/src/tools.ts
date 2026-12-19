@@ -217,7 +217,7 @@ export function createTaskPoolTools(service: TaskPoolService): TaskToolDefinitio
           ...(typeof args.progress === 'string' ? { progress: args.progress } : {}),
         };
         return toTaskView(
-          await service.edit(ctx.actor, requireString(args, 'taskId') as TaskId, { expectedRevision: revision }, req),
+          await service.edit(ctx.actor, requireString(args, 'taskId') as TaskId, { expectedRevision: revision, callerSessionId: ctx.sessionId }, req),
         );
       },
     },
@@ -305,7 +305,7 @@ export function createTaskPoolTools(service: TaskPoolService): TaskToolDefinitio
         const node = await service.release(
           ctx.actor,
           requireString(args, 'taskId') as TaskId,
-          { expectedRevision: revision },
+          { expectedRevision: revision, callerSessionId: ctx.sessionId },
         );
         return toTaskView(node);
       },
@@ -332,7 +332,7 @@ export function createTaskPoolTools(service: TaskPoolService): TaskToolDefinitio
         const node = await service.complete(
           ctx.actor,
           requireString(args, 'taskId') as TaskId,
-          { expectedRevision: revision },
+          { expectedRevision: revision, callerSessionId: ctx.sessionId },
           {
             outcome,
             ...(Array.isArray(args.evidence) ? { evidence: args.evidence as readonly string[] } : {}),

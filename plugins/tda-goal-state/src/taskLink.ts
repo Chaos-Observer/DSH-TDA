@@ -111,7 +111,8 @@ export function subscribeTaskStageSync(options: TaskStageSyncOptions): TaskStage
     const goal = service.get(goalId as GoalId);
     if (goal === undefined || goal.phase !== 'active' || goal.clearedAt !== undefined) return;
     const projected = projectGoalStage(taskPool.list({ goalId: goalId as GoalId }));
-    if (projected === goal.stage) return;
+    // An active task in review is still unsettled. Goal verification requires every task to settle.
+    if (projected === goal.stage || projected === 'verifying') return;
     const sync = service
       .edit('scheduler', goalId as GoalId, { expectedRevision: goal.revision }, { stage: projected })
       .then(
