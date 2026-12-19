@@ -1,0 +1,5 @@
+- insert:
+    - id: tda-harness
+      name: tda-dsh-harness-bundle
+      config:
+        displayPort: 7391
